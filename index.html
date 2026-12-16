@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ОПЛС · 50 вопросов — тренажёр к экзамену</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070f; --bg2:#0a1020; --sur:#0e1526; --sur2:#121b30;
+  --tx:#e9eefb; --mut:#93a0bd; --dim:#5b688a;
+  --cyan:#38e1ff; --blue:#6c7bff; --green:#3ee08a; --orange:#ff9a3c;
+  --mag:#ff5c9d; --amber:#ffc247; --red:#ff6b5c; --violet:#a78bfa;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+  --r:16px; --dock-h:64px; --head-h:60px;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;
+  font-size:15px; line-height:1.55; min-height:100dvh; overflow-x:hidden;
+  touch-action:manipulation;
+}
+::selection{background:rgba(56,225,255,.3)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#6feaff,#8b97ff)}
+*{scrollbar-width:thin;scrollbar-color:rgba(56,225,255,.5) rgba(255,255,255,.05)}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation}
+input,select{font-family:inherit;color:var(--tx)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* ===== background layers ===== */
+#net{position:fixed;inset:0;z-index:0;opacity:.6}
+.aurora{position:fixed;z-index:0;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.5}
+.a1{width:60vmax;height:60vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,rgba(56,110,255,.28),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.a2{width:55vmax;height:55vmax;right:-22vmax;bottom:-18vmax;background:radial-gradient(circle,rgba(160,60,220,.20),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vmax,7vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-8vmax,-6vmax) scale(1.08)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+.scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,15,.42),rgba(5,7,15,.72) 60%,rgba(5,7,15,.86))}
+
+/* ===== header ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:40;height:calc(var(--head-h) + var(--safe-t));
+  padding-top:var(--safe-t);background:rgba(7,10,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.head-in{max-width:880px;margin:0 auto;height:var(--head-h);display:flex;align-items:center;gap:10px;padding:0 14px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(56,225,255,.18),rgba(108,123,255,.18));border:1px solid rgba(56,225,255,.35);
+  box-shadow:0 0 18px rgba(56,225,255,.22)}
+.logo-ic svg{width:20px;height:20px}
+.logo b{font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.logo small{display:block;font-size:10px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-weight:600;line-height:1.1}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.04);font-size:12.5px;font-weight:700;color:var(--cyan);transition:.2s}
+.pill:active{transform:scale(.95)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line2);
+  background:rgba(255,255,255,.04);color:var(--mut);transition:.2s}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn.on{color:var(--cyan);border-color:rgba(56,225,255,.4);box-shadow:0 0 12px rgba(56,225,255,.15)}
+.icon-btn svg{width:19px;height:19px}
+.strip{height:3px;background:linear-gradient(90deg,
+  #f7f3ea 0 12.5%,var(--orange) 12.5% 25%,#eaf6ee 25% 37.5%,#3b6fd6 37.5% 50%,
+  #eaf1fb 50% 62.5%,var(--green) 62.5% 75%,#f3ede4 75% 87.5%,#8a5a34 87.5% 100%)}
+
+/* ===== layout ===== */
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;
+  padding:calc(var(--head-h) + var(--safe-t) + 16px) 14px calc(var(--dock-h) + var(--safe-b) + 32px)}
+.tab{display:none}
+.tab.active{display:block;animation:fadeUp .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(160deg,var(--sur),var(--sur2));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.sec-title{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mut);margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:"";width:14px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+
+/* ===== hero ===== */
+.hero{display:flex;gap:16px;align-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,rgba(56,225,255,.10),rgba(108,123,255,.07) 45%,rgba(255,92,157,.06)),linear-gradient(160deg,var(--sur),var(--sur2));
+  border:1px solid rgba(56,225,255,.22)}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,225,255,.16),transparent 70%);pointer-events:none}
+.ring-wrap{position:relative;flex:none}
+.ring-wrap .rc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-wrap .rc b{font-family:'Unbounded',sans-serif;font-size:19px;font-weight:700}
+.ring-wrap .rc span{font-size:9px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:1px}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .tr{stroke:rgba(255,255,255,.08)}
+.ring .pr{stroke:url(#ringGrad);transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 6px rgba(56,225,255,.5))}
+.hero-tx{min-width:0;flex:1}
+.hero-tx h1{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;line-height:1.25;margin-bottom:4px}
+.hero-tx p{font-size:13px;color:var(--mut)}
+.hero-btns{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:12px;
+  font-weight:700;font-size:13.5px;border:1px solid var(--line2);background:rgba(255,255,255,.05);transition:.18s;min-height:42px}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px}
+.btn.pri{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04101c;border:none;box-shadow:0 4px 18px rgba(56,180,255,.35)}
+.btn.grn{background:linear-gradient(135deg,var(--green),#1fb86e);color:#04140b;border:none;box-shadow:0 4px 16px rgba(62,224,138,.3)}
+.btn.red{background:rgba(255,107,92,.12);border-color:rgba(255,107,92,.4);color:var(--red)}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.wide{width:100%}
+
+/* ===== tools / chips ===== */
+.tools{position:sticky;top:calc(var(--head-h) + var(--safe-t) + 3px);z-index:6;margin:14px -14px 0;padding:10px 14px 8px;
+  background:linear-gradient(180deg,rgba(5,7,15,.94),rgba(5,7,15,.86));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search{position:relative;margin-bottom:9px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--dim)}
+.search input{width:100%;padding:11px 38px 11px 38px;border-radius:12px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);font-size:14.5px;transition:.2s}
+.search input:focus{outline:none;border-color:rgba(56,225,255,.55);box-shadow:0 0 0 3px rgba(56,225,255,.12)}
+.search input::placeholder{color:var(--dim)}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:8px;color:var(--dim);display:none;place-items:center}
+.search.has .clr{display:grid}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:700;
+  border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--mut);transition:.18s;min-height:34px}
+.chip:active{transform:scale(.94)}
+.chip .cd{width:7px;height:7px;border-radius:50%;flex:none}
+.chip.act{color:var(--tx)}
+.tools-row2{display:flex;gap:7px;align-items:center}
+.tools-row2 .chips{flex:1;padding-bottom:0}
+.sortsel{flex:none;padding:7px 9px;border-radius:10px;border:1px solid var(--line2);background:var(--sur);font-size:12px;font-weight:600;color:var(--mut);min-height:34px}
+.count-line{font-size:12px;color:var(--dim);margin:10px 2px 8px;font-weight:600;letter-spacing:.04em}
+
+/* ===== question list ===== */
+.qlist{display:flex;flex-direction:column;gap:9px}
+.qi{display:flex;gap:12px;align-items:center;padding:12px;border-radius:var(--r);cursor:pointer;
+  background:linear-gradient(160deg,var(--sur),var(--sur2));border:1px solid var(--line);transition:border-color .2s,transform .2s;
+  animation:fadeUp .4s backwards}
+.qi:hover{border-color:var(--line2);transform:translateY(-1px)}
+.qi:active{transform:scale(.985)}
+.qi-num{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px}
+.qi-body{flex:1;min-width:0}
+.qi-title{font-size:13.8px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qi-meta{display:flex;gap:6px;margin-top:5px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.03em}
+.tag.lab{border:1px solid}
+.tag.t{background:rgba(255,255,255,.05);color:var(--dim)}
+.qi-acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.mini-act{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--dim);transition:.18s;border:1px solid transparent}
+.mini-act:active{transform:scale(.85)}
+.mini-act svg{width:17px;height:17px}
+.mini-act.star.on{color:var(--amber)}
+.mini-act.star.on svg{fill:var(--amber);filter:drop-shadow(0 0 5px rgba(255,194,71,.6))}
+.mini-act.check{border:1.6px solid var(--line2);border-radius:50%;width:28px;height:28px;margin:0 auto}
+.mini-act.check.on{background:var(--green);border-color:var(--green);color:#04140b;animation:pop .35s;box-shadow:0 0 12px rgba(62,224,138,.5)}
+@keyframes pop{40%{transform:scale(1.25)}}
+.empty{padding:38px 16px;text-align:center;color:var(--mut)}
+.empty .em-ic{font-size:34px;margin-bottom:10px;filter:grayscale(.2)}
+.empty p{font-size:13.5px;margin-bottom:14px}
+
+/* ===== sheet (detail) ===== */
+#sheet{position:fixed;inset:0;z-index:80;background:rgba(6,9,18,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transform:translateY(102%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+#sheet.open{transform:none;visibility:visible}
+.sh-head{flex:none;padding:calc(var(--safe-t) + 10px) 14px 10px;border-bottom:1px solid var(--line);
+  background:rgba(8,11,22,.9);display:flex;align-items:center;gap:8px;max-width:880px;margin:0 auto;width:100%}
+.sh-head .back{display:flex;align-items:center;gap:4px;font-weight:700;font-size:14px;color:var(--cyan);padding:8px 10px 8px 4px;min-height:40px}
+.sh-head .back svg{width:18px;height:18px}
+.sh-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);font-weight:700}
+.sh-acts{margin-left:auto;display:flex;gap:6px}
+.sh-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sh-in{max-width:880px;margin:0 auto;padding:18px 16px 26px}
+.sh-in h2{font-size:19px;font-weight:800;line-height:1.35;margin:8px 0 10px}
+.sh-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sh-foot{flex:none;border-top:1px solid var(--line);background:rgba(8,11,22,.92);padding:10px 14px calc(10px + var(--safe-b))}
+.sh-foot-in{max-width:880px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.nav-btn{flex:none;width:46px;height:46px;border-radius:13px;border:1px solid var(--line2);background:rgba(255,255,255,.05);display:grid;place-items:center;color:var(--mut);transition:.18s}
+.nav-btn:active{transform:scale(.9)}
+.nav-btn[disabled]{opacity:.3;pointer-events:none}
+.nav-btn svg{width:19px;height:19px}
+#sh-learn{flex:1}
+#sh-learn.done{background:rgba(62,224,138,.14);border:1px solid rgba(62,224,138,.5);color:var(--green);box-shadow:none}
+
+/* ===== answer typography ===== */
+.ans{font-size:14.5px;line-height:1.65;color:#d5ddf0}
+.ans p{margin:0 0 11px}
+.ans h4{font-size:14.5px;font-weight:800;color:var(--tx);margin:18px 0 8px;padding-left:10px;border-left:3px solid var(--cyan);line-height:1.35}
+.ans ul,.ans ol{margin:0 0 12px;padding-left:20px}
+.ans li{margin-bottom:6px}
+.ans li::marker{color:var(--cyan)}
+.ans b{color:var(--tx)}
+.ans .hl{color:var(--cyan);font-weight:700}
+.ans .tw{overflow-x:auto;margin:0 0 13px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.02)}
+.ans table{border-collapse:collapse;width:100%;font-size:12.8px;line-height:1.45}
+.ans table.wide{min-width:580px}
+.ans th{background:rgba(56,225,255,.09);color:var(--cyan);font-weight:700;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.ans td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ans tr:last-child td{border-bottom:none}
+.ans pre{background:#080d1c;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:0 0 13px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;overflow-x:auto;color:#a8e8ff;white-space:pre}
+.ans .note{background:rgba(255,194,71,.08);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:9px 12px;margin:0 0 12px;font-size:13.5px}
+.ans .fig{background:#080d1c;border:1px solid var(--line2);border-radius:12px;padding:12px;margin:0 0 13px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.55;overflow-x:auto;white-space:pre;color:#9fb4d8}
+
+/* ===== flashcards ===== */
+.deck-tools{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.deck-row{display:flex;gap:7px;align-items:center}
+.deck-row .chips{flex:1}
+.fc-stage{perspective:1400px;margin:6px 0 12px}
+.fc-card{position:relative;height:min(58dvh,520px);min-height:340px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1);cursor:pointer;touch-action:pan-y}
+.fc-card.flip{transform:rotateY(180deg)}
+.fc-card.drag{transition:none}
+.fc-card.fly-r{transition:transform .3s ease-in,opacity .3s;transform:translateX(120vw) rotate(18deg)!important;opacity:0}
+.fc-card.fly-l{transition:transform .3s ease-in,opacity .3s;transform:translateX(-120vw) rotate(-18deg)!important;opacity:0}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line2);display:flex;flex-direction:column}
+.fc-front{background:linear-gradient(150deg,rgba(56,225,255,.12),rgba(108,123,255,.08) 50%,rgba(255,92,157,.07)),linear-gradient(160deg,var(--sur),var(--sur2));
+  align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.fc-front .fq-n{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:5px 13px;border-radius:99px;border:1px solid}
+.fc-front h3{font-size:18px;font-weight:800;line-height:1.45;max-width:520px}
+.fc-front .hint{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.fc-front .hint svg{width:15px;height:15px;animation:spinHint 3s ease-in-out infinite}
+@keyframes spinHint{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,#0d1424,#101a30)}
+.fc-back-head{flex:none;padding:11px 16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.fc-back-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 16px}
+.fc-stamp{position:absolute;top:20px;padding:6px 14px;border-radius:10px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;
+  border:2.5px solid;opacity:0;z-index:5;pointer-events:none;letter-spacing:.06em}
+.fc-stamp.know{left:16px;transform:rotate(-12deg);color:var(--green);border-color:var(--green);background:rgba(62,224,138,.12)}
+.fc-stamp.again{right:16px;transform:rotate(12deg);color:var(--red);border-color:var(--red);background:rgba(255,107,92,.12)}
+.fc-ctrl{display:flex;gap:9px;align-items:center}
+.fc-grade{flex:1;display:flex;gap:9px}
+.fc-grade .btn{flex:1}
+.fc-count{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:9px}
+.fc-count .k{color:var(--green)} .fc-count .a{color:var(--red)}
+.fc-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:14px}
+.fc-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .35s}
+.fc-note{font-size:11.5px;color:var(--dim);text-align:center;margin-top:10px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ===== quiz ===== */
+.qz-cfg .seg{display:flex;gap:7px;margin:10px 0 4px}
+.seg-btn{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-weight:800;font-size:14px;color:var(--mut);transition:.18s;min-height:44px}
+.seg-btn.act{background:linear-gradient(135deg,rgba(56,225,255,.2),rgba(108,123,255,.2));border-color:rgba(56,225,255,.55);color:var(--cyan);box-shadow:0 0 14px rgba(56,225,255,.15)}
+.qz-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qz-top .qn{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--cyan)}
+.qz-top .qt{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.qz-top .qt svg{width:14px;height:14px}
+.qz-exit{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--dim);border:1px solid var(--line)}
+.qz-exit svg{width:15px;height:15px}
+.qz-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:16px}
+.qz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--mag));border-radius:3px;transition:width .4s;box-shadow:0 0 10px rgba(56,225,255,.5)}
+.qz-q{font-size:16.5px;font-weight:800;line-height:1.45;margin-bottom:14px}
+.qz-opts{display:flex;flex-direction:column;gap:9px}
+.qz-opt{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:13px 14px;border-radius:14px;font-size:14px;font-weight:600;line-height:1.45;
+  border:1px solid var(--line2);background:linear-gradient(160deg,var(--sur),var(--sur2));transition:.18s;min-height:48px}
+.qz-opt:active{transform:scale(.98)}
+.qz-opt .lt{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.07);color:var(--mut);margin-top:1px}
+.qz-opt.ok{border-color:rgba(62,224,138,.7);background:rgba(62,224,138,.12);box-shadow:0 0 16px rgba(62,224,138,.18);animation:pop .35s}
+.qz-opt.ok .lt{background:var(--green);color:#04140b}
+.qz-opt.bad{border-color:rgba(255,107,92,.7);background:rgba(255,107,92,.12);animation:shake .4s}
+.qz-opt.bad .lt{background:var(--red);color:#1a0505}
+.qz-opt.dim{opacity:.45}
+.qz-opt.lock{pointer-events:none}
+.qz-exp{margin-top:14px;padding:13px 14px;border-radius:14px;border-left:3px solid var(--cyan);background:rgba(56,225,255,.07);font-size:13.5px;line-height:1.6;animation:fadeUp .35s}
+.qz-exp .xl{display:inline-flex;align-items:center;gap:5px;margin-top:8px;color:var(--cyan);font-weight:700;font-size:13px}
+.qz-exp .xl svg{width:14px;height:14px}
+.qz-next{margin-top:14px}
+.res-hero{text-align:center;padding:26px 16px;position:relative;overflow:hidden}
+.res-hero .ring-wrap{margin:0 auto 14px;width:132px;height:132px}
+.res-hero h2{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.res-hero p{color:var(--mut);font-size:13.5px}
+.res-stats{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.rs{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.rs b{color:var(--tx);font-family:'JetBrains Mono',monospace}
+.mist{display:flex;flex-direction:column;gap:8px}
+.mist-i{padding:12px;border-radius:13px;border:1px solid rgba(255,107,92,.3);background:rgba(255,107,92,.06);cursor:pointer;transition:.18s}
+.mist-i:active{transform:scale(.98)}
+.mist-i .mq{font-size:13.5px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.mist-i .ma{font-size:12px;color:var(--mut)}
+.mist-i .ma .no{color:var(--red)} .mist-i .ma .yes{color:var(--green)}
+.cf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf i{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(340px) rotate(560deg);opacity:0}}
+
+/* ===== stats ===== */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.stat-c{padding:14px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,var(--sur),var(--sur2))}
+.stat-c .sv{font-family:'Unbounded',sans-serif;font-size:21px;font-weight:700;line-height:1.2}
+.stat-c .sl{font-size:11.5px;color:var(--mut);font-weight:600;margin-top:3px}
+.lab-bars{display:flex;flex-direction:column;gap:11px}
+.lb-row .lb-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:5px}
+.lb-row .lb-top .lc{font-family:'JetBrains Mono',monospace;color:var(--mut)}
+.lb-track{height:8px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
+.lb-track i{display:block;height:100%;border-radius:4px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.hist{display:flex;flex-direction:column;gap:7px}
+.hist-i{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px}
+.hist-i .hd{color:var(--mut);font-size:12px}
+.hist-i .hs{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:700;padding:3px 10px;border-radius:8px;font-size:12.5px}
+.ports{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px}
+.port{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;font-weight:700}
+.port b{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-weight:700}
+.danger{border-color:rgba(255,107,92,.3)}
+.danger p{font-size:12.5px;color:var(--mut);margin-bottom:12px}
+
+/* ===== dock ===== */
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--dock-h) + var(--safe-b));padding-bottom:var(--safe-b);
+  background:rgba(8,11,22,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  display:flex;max-width:100%;margin:0 auto}
+.dock-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--dim);transition:.2s;position:relative;min-height:48px}
+.dock-b svg{width:22px;height:22px}
+.dock-b span{font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.dock-b.act{color:var(--cyan)}
+.dock-b.act::before{content:"";position:absolute;top:0;width:26px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 10px var(--cyan)}
+.dock-b:active{transform:scale(.92)}
+@media(min-width:820px){
+  #dock{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:460px;border-radius:22px;border:1px solid var(--line2);
+    height:64px;padding-bottom:0;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  main{padding-bottom:120px}
+  .hero-tx h1{font-size:20px}
+}
+
+/* ===== modal / toast ===== */
+#modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(3,5,10,.7);backdrop-filter:blur(6px);padding:20px}
+#modal.open{display:grid}
+.modal-c{width:100%;max-width:360px;padding:22px;border-radius:20px;background:linear-gradient(160deg,#101830,#0c1326);
+  border:1px solid var(--line2);animation:fadeUp .3s;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.modal-c h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.modal-c p{font-size:13.5px;color:var(--mut);margin-bottom:18px}
+.modal-btns{display:flex;gap:9px}
+.modal-btns .btn{flex:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--dock-h) + var(--safe-b) + 14px);z-index:100;
+  display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:#101a30;border:1px solid rgba(56,225,255,.35);
+  font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;max-width:min(92vw,440px);box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#toast button{color:var(--cyan);font-weight:800;font-size:13px;flex:none;padding:4px 6px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#38e1ff"/><stop offset=".55" stop-color="#6c7bff"/><stop offset="1" stop-color="#ff5c9d"/>
+</linearGradient></defs></svg>
+
+<canvas id="net"></canvas>
+<div class="aurora a1"></div><div class="aurora a2"></div>
+<div class="scrim"></div><div class="grain"></div>
+
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <div class="logo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7 11l9.8-5M7 13l9.8 5"/></svg></div>
+      <div><b>ОПЛС·50</b><small>тренажёр к экзамену</small></div>
+    </div>
+    <div class="head-right">
+      <button class="pill" data-action="tab" data-tab="stats" aria-label="Прогресс"><span class="dot"></span><span id="head-pct">0%</span></button>
+      <button class="icon-btn on" id="snd-btn" data-action="sound" aria-label="Звук"></button>
+    </div>
+  </div>
+  <div class="strip" title="T568B"></div>
+</header>
+
+<main>
+  <!-- ================= QUESTIONS ================= -->
+  <section class="tab active" id="tab-list">
+    <div class="card hero">
+      <div class="ring-wrap" style="width:92px;height:92px" id="hero-ring"></div>
+      <div class="hero-tx">
+        <h1>Готовность к экзамену</h1>
+        <p id="hero-sub">Изучено 0 из 50 вопросов</p>
+        <div class="hero-btns">
+          <button class="btn pri" data-action="tab" data-tab="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M8 3h11a2 2 0 012 2v11"/></svg>Карточки</button>
+          <button class="btn" data-action="tab" data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Тест</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="search" id="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Поиск: VLAN, порт 53, обжим…" autocomplete="off">
+        <button class="clr" data-action="clear-search" aria-label="Очистить"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="chips" id="lab-chips"></div>
+      <div class="tools-row2" style="margin-top:7px">
+        <div class="chips" id="status-chips"></div>
+        <select class="sortsel" id="sortsel" aria-label="Сортировка">
+          <option value="num">№ ↑</option><option value="numdesc">№ ↓</option><option value="new">Сначала новые</option>
+        </select>
+      </div>
+    </div>
+    <div class="count-line" id="count-line"></div>
+    <div class="qlist" id="qlist"></div>
+  </section>
+
+  <!-- ================= FLASHCARDS ================= -->
+  <section class="tab" id="tab-cards">
+    <div class="sec-title">Карточки · активное вспоминание</div>
+    <div id="cards-body"></div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="tab" id="tab-quiz">
+    <div class="sec-title">Тест · проверка знаний</div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="tab" id="tab-stats">
+    <div class="sec-title">Прогресс и статистика</div>
+    <div id="stats-body"></div>
+  </section>
+</main>
+
+<nav id="dock">
+  <button class="dock-b act" data-action="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19.5" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg><span>Вопросы</span></button>
+  <button class="dock-b" data-action="tab" data-tab="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M8 3h11a2 2 0 012 2v11"/></svg><span>Карточки</span></button>
+  <button class="dock-b" data-action="tab" data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Тест</span></button>
+  <button class="dock-b" data-action="tab" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Прогресс</span></button>
+</nav>
+
+<div id="sheet" aria-hidden="true">
+  <div class="sh-head">
+    <button class="back" data-action="sheet-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Назад</button>
+    <span class="sh-meta" id="sh-meta"></span>
+    <div class="sh-acts">
+      <button class="mini-act star" id="sh-star" data-action="sheet-fav" aria-label="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg></button>
+    </div>
+  </div>
+  <div class="sh-scroll"><div class="sh-in" id="sh-in"></div></div>
+  <div class="sh-foot"><div class="sh-foot-in">
+    <button class="nav-btn" id="sh-prev" data-action="sheet-prev" aria-label="Предыдущий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="btn grn" id="sh-learn" data-action="sheet-learn"></button>
+    <button class="nav-btn" id="sh-next" data-action="sheet-next" aria-label="Следующий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div></div>
+</div>
+
+<div id="modal"><div class="modal-c">
+  <h3 id="modal-title"></h3><p id="modal-text"></p>
+  <div class="modal-btns">
+    <button class="btn ghost" data-action="modal-cancel">Отмена</button>
+    <button class="btn red" id="modal-ok" data-action="modal-ok">Подтвердить</button>
+  </div>
+</div></div>
+
+<div id="toast"><span id="toast-msg"></span><button id="toast-undo" data-action="toast-undo" style="display:none">Отменить</button></div>
+
+<script>
+"use strict";
+/* ============================ DATA ============================ */
+const LABS=[
+ {n:1,name:"Основы сетей",h:"#38e1ff"},
+ {n:2,name:"СКС и монтаж",h:"#ff9a3c"},
+ {n:3,name:"IOS и маршрутизация",h:"#6c7bff"},
+ {n:4,name:"NAT и Wi-Fi",h:"#3ee08a"},
+ {n:5,name:"VLAN и VTP",h:"#ff5c9d"},
+ {n:6,name:"Сервисы и VoIP",h:"#ffc247"},
+ {n:7,name:"МЭ и ACL",h:"#ff6b5c"},
+ {n:8,name:"STP и агрегация",h:"#a78bfa"}
+];
+const QLAB={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:3,12:3,13:3,14:3,15:3,16:3,17:2,18:2,19:2,20:2,21:3,22:4,23:4,24:4,25:4,26:5,27:5,28:5,29:5,30:6,31:6,32:6,33:6,34:6,35:6,36:6,37:6,38:6,39:7,40:7,41:7,42:7,43:7,44:7,45:7,46:8,47:8,48:8,49:8,50:8};
+
+const QS=[
+{id:1,t:"Классификация и отличия сетей передачи данных. Топологии построения сетей. Примеры топологий ЛВС.",tags:["PAN/LAN/MAN/WAN","топологии"],a:`
+<p><b>Сеть передачи данных</b> — совокупность оконечных устройств, промежуточного оборудования и линий связи, обеспечивающая обмен данными и совместное использование ресурсов.</p>
+<h4>Классификация по географическому масштабу</h4>
+<ul>
+<li><b>PAN</b> — персональная сеть (до 10 м): смартфон, гарнитура, ноутбук через Bluetooth (IEEE 802.15), NFC, USB.</li>
+<li><b>LAN (ЛВС)</b> — локальная сеть в пределах помещения, здания, кампуса. Отличия: высокая пропускная способность (100 Мбит/с – 10+ Гбит/с), минимальные задержки, низкая стоимость среды, единое администрирование.</li>
+<li><b>MAN</b> — городская сеть, объединяющая несколько ЛВС (волоконно-оптические магистрали).</li>
+<li><b>WAN</b> — глобальная сеть (города, страны, континенты; пример — Интернет). Отличия от ЛВС: ниже скорость на абонента, выше задержки, арендованные каналы провайдеров (ISP), сложная маршрутизация.</li>
+</ul>
+<h4>По архитектуре и среде передачи</h4>
+<ul>
+<li><b>Одноранговые (P2P)</b>: все узлы равноправны. Плюсы: простота, дешевизна. Минусы: низкая масштабируемость, слабая централизованная безопасность.</li>
+<li><b>Клиент-серверные</b>: выделенные серверы хранят данные и предоставляют сервисы, клиенты отправляют запросы. Плюсы: централизованное управление, безопасность, масштабируемость.</li>
+<li><b>По среде</b>: проводные (витая пара, коаксиал, оптоволокно) и беспроводные (Wi-Fi, радиорелейные, спутниковые).</li>
+</ul>
+<h4>Топологии (физическая — прокладка кабелей; логическая — путь данных)</h4>
+<ul>
+<li><b>Шина (Bus)</b>: все узлы на одном коаксиальном кабеле с терминаторами. Просто и дёшево, но обрыв парализует сеть, одновременная передача вызывает коллизии.</li>
+<li><b>Звезда (Star)</b>: каждый узел отдельным кабелем к коммутатору. <span class="hl">Основная топология современных ЛВС</span>: отказ кабеля отключает один узел, легко масштабировать; точка отказа — центральный узел.</li>
+<li><b>Кольцо (Ring)</b>: замкнутое кольцо, передача по кругу (маркер — Token Ring, FDDI), коллизий нет, но обрыв нарушает работу (если нет резервного кольца).</li>
+<li><b>Ячеистая (Mesh)</b>: связи «каждый с каждым» (полная) или с ключевыми соседями (частичная). Максимальная отказоустойчивость, дорого; применяется в ядре сети и WAN.</li>
+<li><b>Дерево / иерархическая звезда</b>: локальные звёзды объединены магистралями (доступ → распределение → ядро). Стандарт корпоративных и кампусных ЛВС.</li>
+</ul>`},
+{id:2,t:"Функции ЛВС, основные компоненты. Виды сетевых сред передачи. Типы и категории витой пары.",tags:["витая пара","категории","UTP/STP"],a:`
+<p><b>Функции ЛВС:</b> объединение рабочих станций, серверов и периферии; совместное использование ресурсов (файлы, БД, принтеры); связь и обмен данными; централизованное хранение и резервирование.</p>
+<p><b>Особенности ЛВС:</b> ограниченные географические пределы, высокая пропускная способность, постоянное подключение к локальным сервисам.</p>
+<h4>Три группы компонентов ЛВС</h4>
+<ul><li><b>Оконечные устройства</b>: ПК, ноутбуки, IP-телефоны, серверы, принтеры.</li>
+<li><b>Промежуточные устройства</b>: повторители, концентраторы, коммутаторы, маршрутизаторы, точки доступа.</li>
+<li><b>Сетевая среда</b> — физическая среда прохождения сигнала.</li></ul>
+<h4>Виды сред передачи</h4>
+<ul>
+<li><b>Коаксиальный кабель</b>: медная жила в изоляции + экран из оплётки/фольги + оболочка. Устарел для ЛВС (кабельное ТВ).</li>
+<li><b>Витая пара</b>: 4 пары скрученных медных проводников (UTP ~4,35 мм). Скручивание с разным шагом снижает наводки (NEXT).</li>
+<li><b>Оптоволокно</b>: сердцевина (свет) + оптическая оболочка (полное внутреннее отражение) + защитное покрытие. Не боится ЭМ-помех, километры (SMF одномод / MMF многомод).</li>
+<li><b>Радиоволны</b>: Wi-Fi 2,4/5/6 ГГц, Bluetooth.</li>
+</ul>
+<h4>Типы витой пары по экранированию</h4>
+<ul>
+<li><b>UTP</b> — неэкранированная (дешёвая, гибкая, офисы без помех).</li>
+<li><b>FTP / F/UTP</b> — общий экран из фольги вокруг всех пар.</li>
+<li><b>STP</b> — индивидуальный экран каждой пары.</li>
+<li><b>SFTP / S/FTP</b> — фольга на каждой паре + общая медная оплётка (максимальная защита).</li>
+</ul>
+<h4>Категории витой пары</h4>
+<table class="wide"><tr><th>Категория</th><th>Частота</th><th>Скорость / дальность</th><th>Применение</th></tr>
+<tr><td>Cat 3</td><td>16 МГц</td><td>10 Мбит/с (100 м)</td><td>Телефония, 10BASE-T</td></tr>
+<tr><td>Cat 5</td><td>100 МГц</td><td>100 Мбит/с (100 м)</td><td>100BASE-TX (2 пары)</td></tr>
+<tr><td>Cat 5e</td><td>100 МГц</td><td>1 Гбит/с (100 м)</td><td>Стандарт офисных ЛВС, 1000BASE-T (4 пары)</td></tr>
+<tr><td>Cat 6</td><td>250 МГц</td><td>1 Гбит/с (100 м), 10 Гбит/с (≤55 м)</td><td>Гигабитные сети</td></tr>
+<tr><td>Cat 6a</td><td>500 МГц</td><td>10 Гбит/с (100 м)</td><td>ЦОД, 10GBASE-T</td></tr>
+<tr><td>Cat 7/7a</td><td>600/1000 МГц</td><td>10 Гбит/с (100 м)</td><td>Экранированные S/FTP магистрали</td></tr>
+<tr><td>Cat 8</td><td>2000 МГц</td><td>25/40 Гбит/с (≤30 м)</td><td>Серверные стойки ЦОД</td></tr></table>`},
+{id:3,t:"Отличия физического и логического адреса, назначение и структура. Примеры адресов.",tags:["MAC","IPv4","адресация"],a:`
+<table class="wide"><tr><th>Критерий</th><th>Физический (MAC)</th><th>Логический (IPv4)</th></tr>
+<tr><td>Уровень OSI</td><td>2 — канальный</td><td>3 — сетевой</td></tr>
+<tr><td>Назначение</td><td>Доставка кадров внутри сегмента ЛВС</td><td>Маршрутизация пакетов между сетями</td></tr>
+<tr><td>Происхождение</td><td>«Вшит» производителем в NIC</td><td>Администратором или по DHCP</td></tr>
+<tr><td>Изменяемость</td><td>Постоянный при смене сети</td><td>Меняется при переходе в другую сеть</td></tr>
+<tr><td>Структура</td><td>Плоский: 48 бит / 6 байт hex</td><td>Иерархический: 32 бита / 4 октета, сеть + узел</td></tr></table>
+<h4>Структура MAC (48 бит = 6 байт)</h4>
+<p>6 hex-октетов через двоеточие/дефис (Cisco: 3 группы по 4 цифры через точку).</p>
+<ul>
+<li>Первые 3 байта — <b>OUI</b>, код производителя. В первом байте 2 служебных бита: бит 0 (0 — unicast, 1 — multicast), бит 1 (0 — глобальный, 1 — локально управляемый).</li>
+<li>Вторые 3 байта — <b>NIC</b>, серийный номер устройства.</li>
+<li>Broadcast MAC: <span class="hl">FF:FF:FF:FF:FF:FF</span>. Пример: <span class="mono">AA:A0:A1:BB:B0:B2</span> или <span class="mono">0001.43A0.A7AC</span>.</li>
+</ul>
+<h4>Структура IPv4 (32 бита = 4 октета)</h4>
+<p>Десятично-точечная нотация (0–255). Маска (/24) делит адрес на <b>сетевую часть</b> (единицы маски) и <b>узловую</b> (нули маски).</p>
+<ul>
+<li>Адрес сети: все нули в узловой части — <span class="mono">192.168.100.0/24</span>; broadcast: все единицы — <span class="mono">192.168.100.255</span>.</li>
+<li>Loopback <span class="mono">127.0.0.1</span>; APIPA <span class="mono">169.254.0.0/16</span> (при недоступности DHCP).</li>
+<li><b>Частные диапазоны RFC 1918</b> (не маршрутизируются в Интернете, нужен NAT): A <span class="mono">10.0.0.0/8</span>, B <span class="mono">172.16.0.0/12</span> (172.16–172.31), C <span class="mono">192.168.0.0/16</span>.</li>
+<li>Пример узла: <span class="mono">192.168.100.15</span>, маска <span class="mono">255.255.255.0</span> (/24).</li>
+</ul>`},
+{id:4,t:"Способы конфигурации IP-адреса на компьютере. Пример.",tags:["DHCP","netsh","ipconfig"],a:`
+<p>Компьютеру нужно задать: <b>IP-адрес, маску подсети, основной шлюз, DNS-сервер</b>. Три способа:</p>
+<ul>
+<li><b>1. Динамическая (DHCP)</b>: «Получить IP-адрес автоматически» — ПК широковещательно запрашивает и получает все параметры от DHCP-сервера. Основной способ в корпоративных и домашних сетях.</li>
+<li><b>2. Статическая через GUI Windows</b> (для серверов, принтеров, АРМ админа): Панель управления → Центр управления сетями → Изменение параметров адаптера → ПКМ по Ethernet → Свойства → TCP/IPv4 → Свойства → «Использовать следующий IP-адрес» → ввести IP, маску, шлюз, DNS → ОК.</li>
+<li><b>3. Через командную строку (CLI)</b> — для автоматизации:</li>
+</ul>
+<pre>! Windows (cmd от администратора):
+netsh interface ip set address "Ethernet" static 192.168.100.15 255.255.255.0 192.168.100.1
+netsh interface ip set dns "Ethernet" static 192.168.100.2
+! Обратно на DHCP:
+netsh interface ip set address "Ethernet" dhcp
+
+! Linux (iproute2):
+sudo ip addr add 192.168.100.15/24 dev eth0
+sudo ip route add default via 192.168.100.1</pre>
+<h4>Команды проверки (Windows)</h4>
+<ul><li><span class="mono">ipconfig</span> — кратко; <span class="mono">ipconfig /all</span> — полные данные (MAC, DHCP, DNS);</li>
+<li><span class="mono">ipconfig /release</span> — освободить IP; <span class="mono">ipconfig /renew</span> — запросить новый IP у DHCP.</li></ul>`},
+{id:5,t:"Методы обжима кабеля. Порядок действий. Назначение и параметры команды ping.",tags:["T568A/B","RJ-45","ping"],a:`
+<p><b>Обжим</b> — закрепление коннектора <b>8P8C (RJ-45)</b> кримпером. Если держать разъём контактами вверх, защёлкой от себя — нумерация слева направо 1–8.</p>
+<h4>Два метода обжима</h4>
+<ul>
+<li><b>Прямой (Straight-through)</b>: оба конца по одной схеме (обычно <b>T568B</b>). Для разнотипных устройств: ПК ↔ коммутатор, роутер ↔ коммутатор.</li>
+<li><b>Кроссовый (Crossover)</b>: один конец <b>568A</b>, второй <b>568B</b> (меняются пары Tx/Rx: контакты 1–2 и 3–6). Для однотипных устройств (ПК↔ПК, свитч↔свитч), если нет Auto-MDIX.</li>
+</ul>
+<table class="wide"><tr><th>Контакт</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+<tr><td><b>T568B</b></td><td>Б/О</td><td>О</td><td>Б/З</td><td>С</td><td>Б/С</td><td>З</td><td>Б/К</td><td>К</td></tr>
+<tr><td><b>T568A</b></td><td>Б/З</td><td>З</td><td>Б/О</td><td>С</td><td>Б/С</td><td>О</td><td>Б/К</td><td>К</td></tr></table>
+<h4>Порядок обжима</h4>
+<ol>
+<li>Отмерить и ровно отрезать кабель под прямым углом.</li>
+<li>Снять внешнюю оболочку на <b>25–30 мм</b>, не повредив изоляцию жил.</li>
+<li>Расплести пары, выровнять по цветам схемы, плотно прижать, подрезать, оставив <b>12–13 мм</b> от края оболочки.</li>
+<li>Надеть RJ-45: каждая жила в свой канал до упора; оболочка обязательно заходит внутрь корпуса под фиксатор.</li>
+<li>Сжать кримпером; проверить тестером (обрывы, КЗ, перепутанные жилы).</li>
+</ol>
+<h4>Команда ping</h4>
+<p>Диагностика на L3: шлёт <b>ICMP Echo Request (тип 8)</b>, ждёт <b>Echo Reply (тип 0)</b>, измеряет RTT (мс), TTL, потери.</p>
+<ul><li><span class="mono">-t</span> — непрерывно до Ctrl+C; <span class="mono">-n</span> — число запросов (по умолч. 4); <span class="mono">-l</span> — размер данных (по умолч. 32 Б); <span class="mono">-a</span> — разрешить IP в имя (PTR); <span class="mono">-w</span> — таймаут (мс); <span class="mono">-f</span> — флаг DF, запрет фрагментации (проверка MTU).</li></ul>`},
+{id:6,t:"Уровни моделей OSI и TCP/IP. Инкапсуляция и деинкапсуляция данных. Пример.",tags:["OSI","TCP/IP","PDU"],a:`
+<p><b>OSI</b> — эталонная модель из 7 уровней; практический стек <b>TCP/IP</b> — 4 уровня.</p>
+<table class="wide"><tr><th>№</th><th>OSI</th><th>TCP/IP</th><th>PDU</th><th>Функции / протоколы</th></tr>
+<tr><td>7</td><td>Прикладной</td><td>Прикладной</td><td>Данные</td><td>HTTP, HTTPS, DNS, FTP, SMTP, POP3, SSH</td></tr>
+<tr><td>6</td><td>Представления</td><td>Прикладной</td><td>Данные</td><td>Кодирование (UTF-8), сжатие, шифрование (TLS)</td></tr>
+<tr><td>5</td><td>Сеансовый</td><td>Прикладной</td><td>Данные</td><td>Управление сеансами, синхронизация</td></tr>
+<tr><td>4</td><td>Транспортный</td><td>Транспортный</td><td>Сегмент / дейтаграмма</td><td>Порты, надёжность (TCP, UDP, RTP)</td></tr>
+<tr><td>3</td><td>Сетевой</td><td>Межсетевой</td><td>Пакет</td><td>Логическая адресация, маршрутизация (IP, ICMP)</td></tr>
+<tr><td>2</td><td>Канальный</td><td>Доступа к среде</td><td>Кадр</td><td>MAC, доступ к среде, CRC (Ethernet, ARP)</td></tr>
+<tr><td>1</td><td>Физический</td><td>Доступа к среде</td><td>Биты</td><td>Сигналы, кабели (100BASE-TX)</td></tr></table>
+<p><b>Инкапсуляция</b> — сверху вниз на отправителе: каждый уровень добавляет свой заголовок (канальный ещё и концевик FCS с CRC).</p>
+<p><b>Деинкапсуляция</b> — снизу вверх на получателе: каждый уровень анализирует и снимает свой заголовок, передавая данные выше.</p>
+<h4>Пример: открытие веб-страницы</h4>
+<ol>
+<li>Прикладной: HTTP-запрос <span class="mono">GET /index.html</span> (Данные).</li>
+<li>Транспортный: TCP-заголовок, порт назначения <b>80</b> → <b>TCP-сегмент</b>.</li>
+<li>Сетевой: IP-заголовок с IP источника/назначения → <b>IP-пакет</b>.</li>
+<li>Канальный: Ethernet-заголовок с MAC (получателя или шлюза) + FCS → <b>Ethernet-кадр</b>.</li>
+<li>Физический: поток <b>бит</b> сигналами по витой паре. Получатель выполняет шаги в обратном порядке.</li>
+</ol>`},
+{id:7,t:"Стандарт IEEE 802.3. Подуровни канального уровня. Формат кадров Ethernet II и 802.3, поля.",tags:["Ethernet","LLC/MAC","кадр"],a:`
+<p><b>IEEE 802.3</b> — стандарт проводного Ethernet: 10 Мбит/с, 100 (802.3u), 1 Гбит/с (802.3z/ab), 10/40/100 Гбит/с; метод доступа к разделяемой среде — <b>CSMA/CD</b>.</p>
+<h4>Подуровни L2</h4>
+<ul>
+<li><b>LLC (IEEE 802.2)</b> — верхний программный подуровень (драйвер NIC): связь с сетевым уровнем, указывает, какому протоколу L3 предназначен пакет.</li>
+<li><b>MAC (IEEE 802.3)</b> — нижний аппаратный подуровень (контроллер NIC): физическая адресация, инкапсуляция в кадр, FCS, доступ к среде.</li>
+</ul>
+<h4>Формат кадра (мин. 64 Б без преамбулы, макс. 1518 Б; с тегом 802.1Q — 1522 Б)</h4>
+<table class="wide"><tr><th>Преамбула 7Б</th><th>SFD 1Б</th><th>MAC назн. 6Б</th><th>MAC ист. 6Б</th><th>Type/Length 2Б</th><th>Данные+Pad 46–1500Б</th><th>FCS 4Б</th></tr>
+<tr><td>10101010…</td><td>10101011</td><td>получатель</td><td>отправитель</td><td>≥0x0600 Eth II / ≤1500 802.3</td><td>в 802.3: LLC + пакет</td><td>CRC-32</td></tr></table>
+<h4>Описание полей</h4>
+<ul>
+<li><b>Преамбула + SFD</b>: синхронизация приёмника; байт 10101011 — начало кадра.</li>
+<li><b>MAC назначения и источника</b> (по 6 Б).</li>
+<li><b>Type/Length — главное отличие</b>: в <b>Ethernet II</b> значение <span class="hl">≥ 0x0600 (1536)</span> — тип протокола L3 (0x0800 IPv4, 0x0806 ARP, 0x8100 VLAN, 0x86DD IPv6). В <b>IEEE 802.3</b> значение ≤ 1500 — длина данных, а тип протокола указывается в заголовке <b>LLC 802.2</b> (DSAP, SSAP, Control; SNAP).</li>
+<li><b>Данные 46–1500 Б</b>: если пакет &lt; 46 Б — добавляется <b>Pad</b> до минимума кадра 64 Б.</li>
+<li><b>FCS</b>: CRC; при несовпадении кадр молча отбрасывается.</li>
+</ul>`},
+{id:8,t:"Протокол ICMP. Рисунок и описание заголовков пакета ICMP.",tags:["ICMP","ping","tracert"],a:`
+<p><b>ICMP</b> — протокол сетевого уровня (инкапсулируется в IPv4, поле Протокол = <b>1</b>) для диагностических и управляющих сообщений об ошибках доставки (<span class="mono">ping</span>, <span class="mono">tracert</span>).</p>
+<h4>Заголовок ICMP (8 байт + данные)</h4>
+<table><tr><th>Байт 1: Тип (8 бит)</th><th>Байт 2: Код (8 бит)</th><th>Байты 3–4: Контрольная сумма (16)</th></tr>
+<tr><td colspan="2">Идентификатор (16 бит)</td><td>Последовательный номер (16 бит)</td></tr>
+<tr><td colspan="3">Данные (переменная длина, напр. 32 Б в ping)</td></tr></table>
+<h4>Поля</h4>
+<ul>
+<li><b>Тип</b>: <span class="hl">8 (0x08) — Echo Request</span> (запрос ping); <span class="hl">0 — Echo Reply</span>; 3 — Destination Unreachable; 5 — Redirect; 11 — Time Exceeded (TTL).</li>
+<li><b>Код</b> уточняет причину: для типа 3: 0 — сеть недоступна, 1 — хост недоступен, 3 — порт недоступен; для типа 11: 0 — TTL обнулился в пути (использует tracert).</li>
+<li><b>Контрольная сумма</b> — целостность заголовка и данных ICMP.</li>
+<li><b>Идентификатор + порядковый номер</b> — сопоставление ответов с запросами ping, подсчёт RTT и потерь.</li>
+</ul>`},
+{id:9,t:"Протокол ARP. Заголовки ARP. Отличия таблиц ARP и MAC-адресов.",tags:["ARP","CAM","кэш"],a:`
+<p><b>ARP</b> — определение MAC-адреса узла по известному IPv4-адресу в пределах одного широковещательного домена.</p>
+<h4>Принцип работы</h4>
+<ol>
+<li>Узел А знает IP узла Б, но нет записи в ARP-кэше → шлёт широковещательный <b>ARP-запрос</b> (FF:FF:FF:FF:FF:FF): «У кого IP Б? Сообщите на MAC А».</li>
+<li>Все получают кадр, отвечает только Б — одноадресным <b>ARP-ответом</b>: «IP Б = MAC Б».</li>
+<li>Оба заносят пару IP↔MAC в ARP-таблицы. Команды: <span class="mono">arp -a</span> (просмотр), <span class="mono">arp -d</span> (очистка).</li>
+</ol>
+<h4>Заголовок ARP (28 байт для IPv4/Ethernet)</h4>
+<table><tr><td>Тип канального протокола (16 бит: 0x0001 Ethernet)</td><td>Тип сетевого протокола (16 бит: 0x0800 IPv4)</td></tr>
+<tr><td>Длина физ. адреса (8 бит: 6) + длина лог. адреса (8 бит: 4)</td><td>Код операции (16 бит: 1 запрос / 2 ответ)</td></tr>
+<tr><td>MAC отправителя (6 Б)</td><td>IP отправителя (4 Б)</td></tr>
+<tr><td>MAC получателя (6 Б; в запросе — нули)</td><td>IP получателя (4 Б)</td></tr></table>
+<h4>Отличия таблиц</h4>
+<table class="wide"><tr><th>Критерий</th><th>ARP-таблица (кэш)</th><th>Таблица MAC (CAM)</th></tr>
+<tr><td>Где хранится</td><td>Конечные узлы (ПК, серверы) и L3-устройства</td><td>L2-коммутаторы</td></tr>
+<tr><td>Что связывает</td><td>IP ↔ MAC (+ интерфейс)</td><td>MAC ↔ порт (+ VLAN)</td></tr>
+<tr><td>Назначение</td><td>Узнать MAC получателя/шлюза для кадра</td><td>Решить, в какой порт переслать кадр</td></tr></table>`},
+{id:10,t:"Назначение протоколов HTTP, SMTP, POP, FTP, DNS, UDP, TCP, IP, ICMP, ARP, Ethernet.",tags:["протоколы","порты"],a:`
+<table class="wide"><tr><th>Протокол</th><th>Уровень</th><th>Порт / код</th><th>Назначение</th></tr>
+<tr><td>HTTP</td><td>L7</td><td>TCP 80</td><td>Передача гипертекста (веб) «запрос–ответ»</td></tr>
+<tr><td>SMTP</td><td>L7</td><td>TCP 25</td><td>Отправка почты на сервер и между серверами</td></tr>
+<tr><td>POP3</td><td>L7</td><td>TCP 110</td><td>Получение почты с загрузкой на ПК и удалением с сервера</td></tr>
+<tr><td>FTP</td><td>L7</td><td>TCP 21/20</td><td>Передача файлов, управление каталогами</td></tr>
+<tr><td>DNS</td><td>L7</td><td>UDP/TCP 53</td><td>Разрешение доменных имён в IP и обратно</td></tr>
+<tr><td>UDP</td><td>L4</td><td>IP прот. 17</td><td>Быстрая доставка без соединения и гарантий</td></tr>
+<tr><td>TCP</td><td>L4</td><td>IP прот. 6</td><td>Надёжная доставка: соединение, контроль потерь, порядка, потока</td></tr>
+<tr><td>IP</td><td>L3</td><td>0x0800 (Eth)</td><td>Логическая адресация и маршрутизация между сетями</td></tr>
+<tr><td>ICMP</td><td>L3</td><td>IP прот. 1</td><td>Диагностика и сообщения об ошибках (ping, tracert)</td></tr>
+<tr><td>ARP</td><td>L2/L3</td><td>0x0806 (Eth)</td><td>Определение MAC по известному IPv4 в ЛВС</td></tr>
+<tr><td>Ethernet</td><td>L1–L2</td><td>IEEE 802.3</td><td>Кадры, MAC-адресация, CRC, передача бит в проводной ЛВС</td></tr></table>`},
+{id:11,t:"Принцип работы коммутатора. Базовая конфигурация. Виды режимов конфигурации.",tags:["switch","CAM","Cisco IOS"],a:`
+<p><b>Коммутатор (L2)</b> объединяет сегменты ЛВС и пересылает кадры по MAC-адресам:</p>
+<ol>
+<li><b>Изучение (Learning)</b>: из входящего кадра считывает <span class="hl">MAC источника</span> → запись MAC↔Порт↔VLAN в CAM-таблицу (таймер старения ~300 с).</li>
+<li><b>Продвижение/фильтрация</b>: ищет MAC назначения в CAM: найден и порт ≠ входящему → шлёт только в этот порт; порт совпадает → отбрасывает.</li>
+<li><b>Лавинная рассылка (Flooding)</b>: MAC неизвестен или broadcast → кадр во все активные порты того же VLAN, кроме входящего.</li>
+</ol>
+<h4>Режимы Cisco IOS</h4>
+<p>Пользовательский <span class="mono">Switch&gt;</span> → привилегированный <span class="mono">Switch#</span> → глобальная конфигурация <span class="mono">(config)#</span> → режимы интерфейса (config-if), диапазона (config-if-range), линий (config-line), VLAN (config-vlan).</p>
+<pre>Switch&gt; enable
+Switch# configure terminal
+Switch(config)# hostname SW1
+SW1(config)# no ip domain-lookup
+SW1(config)# enable secret cisco123
+SW1(config)# service password-encryption
+SW1(config)# interface vlan 1
+SW1(config-if)# description MGMT_SVI
+SW1(config-if)# ip address 192.168.1.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+SW1(config)# ip default-gateway 192.168.1.1
+SW1(config)# end
+SW1# copy running-config startup-config</pre>`},
+{id:12,t:"Назначение и функции протокола IP. Рисунок и описание заголовка пакета IP.",tags:["IPv4","заголовок","TTL"],a:`
+<p><b>IP (L3)</b> — логическая адресация и доставка пакетов через взаимосвязанные сети (маршрутизация) <b>без гарантии доставки и порядка</b>.</p>
+<p><b>Функции:</b> глобальная адресация, выбор пути и пересылка (шлюз по умолчанию, маршрутизаторы), фрагментация и сборка при меньшем MTU.</p>
+<h4>Заголовок IPv4 (мин. 20 Б, макс. 60 Б)</h4>
+<table class="wide"><tr><th>Версия 4б</th><th>IHL 4б</th><th>DS: DSCP 6б + ECN 2б</th><th>Общая длина 16б</th></tr>
+<tr><td colspan="2">Идентификация 16б</td><td>Флаги 3б</td><td>Смещение фрагмента 13б</td></tr>
+<tr><td>TTL 8б</td><td>Протокол 8б</td><td colspan="2">Контрольная сумма заголовка 16б</td></tr>
+<tr><td colspan="4">IP-адрес источника (32 бита)</td></tr>
+<tr><td colspan="4">IP-адрес назначения (32 бита)</td></tr>
+<tr><td colspan="4">Параметры/Опции (0–40 Б) + Padding</td></tr></table>
+<h4>Назначение полей</h4>
+<ul>
+<li><b>Версия</b>: для IPv4 = 0100 (4).</li>
+<li><b>IHL</b>: длина заголовка в 32-битных словах (мин. 5 = 20 Б, макс. 15 = 60 Б).</li>
+<li><b>DS</b>: DSCP (6 бит) — приоритет QoS; ECN (2 бита) — уведомление о перегрузке.</li>
+<li><b>Общая длина</b>: весь пакет в байтах, 20–65 535.</li>
+<li><b>Идентификация, Флаги (R, DF, MF), Смещение</b> — фрагментация и сборка.</li>
+<li><b>TTL</b>: каждый роутер −1; при 0 пакет отбрасывается, источнику — ICMP Time Exceeded.</li>
+<li><b>Протокол</b>: 1 — ICMP, 6 — TCP, 17 — UDP.</li>
+<li><b>Контрольная сумма</b>: только заголовок; пересчитывается на каждом роутере (из-за TTL).</li>
+<li><b>IP источника и назначения</b> (по 32 бита) — при маршрутизации не меняются.</li>
+</ul>`},
+{id:13,t:"ОС устройств Cisco. Иерархия режимов. Типы конфигурационных файлов, управление и хранение.",tags:["Cisco IOS","running/startup","NVRAM"],a:`
+<p><b>Cisco IOS</b> — многозадачная ОС сетевых устройств Cisco с интерфейсом CLI.</p>
+<h4>Иерархия режимов</h4>
+<ol>
+<li><b>Пользовательский</b> <span class="mono">Router&gt;</span>: простые команды просмотра (ping, show version, traceroute).</li>
+<li><b>Привилегированный</b> <span class="mono">Router#</span> (вход: <span class="mono">enable</span>): полный просмотр (show run, show ip route), отладка, сохранение, перезагрузка, копирование.</li>
+<li><b>Глобальная конфигурация</b> <span class="mono">(config)#</span> (вход: <span class="mono">configure terminal</span>): настройки всего устройства (hostname, пароли, маршруты, ACL, DHCP).</li>
+<li><b>Специфические режимы</b>: интерфейс (config-if), сабинтерфейс (config-subif), линии (config-line), VLAN (config-vlan), маршрутизация (config-router). Назад: <span class="mono">exit</span>; сразу в #: <span class="mono">end</span> / Ctrl+Z.</li>
+</ol>
+<h4>Файлы конфигурации и память</h4>
+<ul>
+<li><b>running-config</b> — текущая конфигурация в <span class="hl">RAM</span>: команды применяются мгновенно, теряются при перезагрузке.</li>
+<li><b>startup-config</b> — загрузочная в <span class="hl">NVRAM</span>: считывается в RAM при включении. Образ IOS хранится во <b>Flash</b>.</li>
+</ul>
+<pre>R1# show running-config                ! текущая (RAM)
+R1# show startup-config                ! загрузочная (NVRAM)
+R1# copy running-config startup-config ! сохранить RAM -&gt; NVRAM
+R1# copy running-config tftp:          ! бэкап на TFTP
+R1# copy tftp: running-config          ! восстановление с TFTP
+R1# erase startup-config               ! сброс сохранённого конфига
+R1# reload                             ! перезагрузка</pre>`},
+{id:14,t:"Консольное подключение и удалённый доступ к сетевым устройствам. Примеры конфигурации.",tags:["console","SSH","Telnet","VTY"],a:`
+<p><b>Консоль (line console 0)</b> — прямой физический доступ (Console RJ-45 ↔ USB/COM) для настройки «с нуля» и аварийного восстановления. Защищается паролем; полезны <span class="mono">logging synchronous</span> (логи не рвут ввод) и <span class="mono">exec-timeout</span> (автовыход).</p>
+<p><b>Удалённый доступ (line vty 0 15)</b> — по сети через виртуальные линии VTY. Нужен активный IP-интерфейс (у свитча — SVI + ip default-gateway).</p>
+<ul>
+<li><b>Telnet (TCP 23)</b>: всё в открытом виде — уязвим к перехвату.</li>
+<li><b>SSHv2 (TCP 22)</b>: шифрует трафик и аутентификацию. Обязательны: hostname, ip domain-name, username … secret, RSA-ключи, ip ssh version 2, transport input ssh.</li>
+</ul>
+<pre>! 1. Консоль:
+SW1(config)# line console 0
+SW1(config-line)# password ConsPass
+SW1(config-line)# login
+SW1(config-line)# logging synchronous
+SW1(config-line)# exec-timeout 5 0
+
+! 2. SSHv2:
+SW1(config)# ip domain-name fzn-shved.by
+SW1(config)# username admin privilege 15 secret AdmPass123
+SW1(config)# crypto key generate rsa      ! длина 1024 бита
+SW1(config)# ip ssh version 2
+SW1(config)# ip ssh time-out 60
+SW1(config)# ip ssh authentication-retries 3
+SW1(config)# line vty 0 15
+SW1(config-line)# login local
+SW1(config-line)# transport input ssh     ! запрещает Telnet
+
+! Подключение с ПК: ssh -l admin 10.8.90.11</pre>`},
+{id:15,t:"Виды маршрутизаторов. Структура таблицы маршрутизации, команды отображения. Примеры.",tags:["routing table","AD","show ip route"],a:`
+<h4>Виды маршрутизаторов</h4>
+<ul>
+<li><b>По роли</b>: пограничные (Edge — к провайдеру/WAN), внутренние/распределения (между подсетями и VLAN), магистральные (Core — ядро провайдеров), SOHO/беспроводные (роутер+свитч+AP для дома).</li>
+<li><b>По конструкции</b>: с фиксированными портами и модульные (слоты расширения).</li>
+</ul>
+<p><b>Таблица маршрутизации</b> — структура в RAM с известными маршрутами. Выбор пути: <span class="hl">наиболее длинное совпадение префикса</span>, при равных масках — наименьшее AD, затем метрика.</p>
+<h4>Коды источников и AD (Cisco)</h4>
+<ul>
+<li><b>C</b> — Connected (AD 0); <b>L</b> — Local /32 интерфейса (AD 0);</li>
+<li><b>S</b> — Static (AD 1); <b>S*</b> — маршрут по умолчанию 0.0.0.0/0;</li>
+<li><b>D</b> — EIGRP (90); <b>O</b> — OSPF (110); <b>R</b> — RIP (120).</li>
+</ul>
+<p><b>Команды:</b> Cisco IOS — <span class="mono">show ip route</span> (ASA — show route); Windows/Linux — <span class="mono">netstat -r</span>, <span class="mono">route print</span>.</p>
+<pre>R1# show ip route
+C  10.8.81.0/24 is directly connected, FastEthernet0/0.81
+L  10.8.81.1/32 is directly connected, FastEthernet0/0.81
+S* 0.0.0.0/0 [1/0] via 172.16.80.2</pre>`},
+{id:16,t:"Принцип работы маршрутизатора. Базовая конфигурация. Виды режимов конфигурации.",tags:["router","next-hop","TTL"],a:`
+<p><b>Маршрутизатор (L3)</b> соединяет разные IP-сети и изолирует широковещательные домены. Алгоритм обработки пакета:</p>
+<ol>
+<li>Принимает кадр, проверяет FCS, снимает L2-заголовок (деинкапсуляция до L3).</li>
+<li>Читает IP назначения, ищет маршрут в таблице; нет маршрута → отброс + ICMP Destination Unreachable.</li>
+<li><b>TTL −1</b>, пересчёт контрольной суммы IP-заголовка (<span class="hl">IP-адреса не меняются!</span>).</li>
+<li>По ARP узнаёт MAC next-hop, упаковывает в <b>новый L2-кадр</b> (свой MAC источника + MAC next-hop), отправляет в выходной интерфейс.</li>
+</ol>
+<p><b>Режимы:</b> пользовательский &gt;, привилегированный #, (config)#, (config-if)#, (config-subif)#, (config-line)#, (dhcp-config)#, (config-router)#.</p>
+<pre>Router&gt; enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# no ip domain-lookup
+R1(config)# enable secret AdmPass
+R1(config)# interface GigabitEthernet0/0
+R1(config-if)# description UPLINK_TO_ASA
+R1(config-if)# ip address 172.16.80.1 255.255.255.252
+R1(config-if)# no shutdown    ! порты роутера по умолчанию выключены!
+R1(config)# ip route 0.0.0.0 0.0.0.0 172.16.80.2
+R1# copy running-config startup-config</pre>`},
+{id:17,t:"Структурированная кабельная система. Подсистемы СКС. Требования к построению.",tags:["СКС","подсистемы","ISO 11801"],a:`
+<p><b>СКС</b> — законченная совокупность кабелей и пассивного коммутационного оборудования по нормативам (<b>ISO/IEC 11801, ГОСТ Р 53246-2008</b>). Независима от оконечного оборудования, объединяет данные, голос и видео.</p>
+<h4>Шесть подсистем СКС</h4>
+<ol>
+<li><b>Рабочего места</b>: оконечные устройства и патч-корды до телекоммуникационных розеток.</li>
+<li><b>Горизонтальная</b>: розетки ↔ этажный коммутационный узел. Постоянный кабель <span class="hl">≤ 90 м</span> + до 10 м патч-кордов → канал ≤ 100 м.</li>
+<li><b>Вертикальная (магистраль здания)</b>: этажные узлы ↔ главный коммутационный центр здания.</li>
+<li><b>Оборудования</b>: активное оборудование (коммутаторы, роутеры, серверы) и шнуры к патч-панелям.</li>
+<li><b>Магистраль комплекса зданий</b>: медные или чаще волоконно-оптические линии между зданиями.</li>
+<li><b>Административная</b>: коммутационные панели и патч-корды для перекоммутации.</li>
+</ol>
+<p><b>Активное</b> оборудование требует питания и обрабатывает сигналы; <b>пассивное</b> — кабели, розетки, патч-панели, шкафы.</p>
+<h4>Требования к построению</h4>
+<ul>
+<li>Универсальность розеток RJ-45; <b>избыточность</b>: рабочее место ~10 м², минимум <b>2 розетки</b> (ПК + телефон).</li>
+<li>Модульность и наращиваемость без замены сети.</li>
+<li>Иерархическая звёздообразная топология, стандартные компоненты, обязательная маркировка.</li>
+</ul>`},
+{id:18,t:"Требования к монтажу кабеля. Виды и структура телекоммуникационных розеток. Требования к установке.",tags:["монтаж","розетки","радиус изгиба"],a:`
+<h4>Требования к монтажу кабеля СКС</h4>
+<ul>
+<li><b>Трассы</b>: запрещена открытая прокладка в местах общего доступа. Лотки/желоба (заполнение ≤50%, над лотком ≥300 мм), фальшпотолки (съёмные плиты, нельзя класть кабель на панели), периметральные кабель-каналы (проектное заполнение ≤40%, макс. ≤60%; металлические разделители заземляются).</li>
+<li><b>Радиус изгиба</b>: UTP ≥ <span class="hl">4 диаметров</span> (8 при монтаже); FTP/SFTP ≥ 8 диаметров (10 при монтаже); в коробах ≥ 25 мм. <b>Натяжение ≤ 110 Н</b>.</li>
+<li><b>Фиксация</b>: стяжки без пережима оболочки; крепление скобами запрещено. Запас: ≤3 м в шкафу, ≤0,3 м на рабочем месте. Двусторонняя маркировка уникальными ID.</li>
+</ul>
+<h4>Структура розетки (минимум 3 элемента)</h4>
+<ol>
+<li><b>Установочная коробка</b> — переход горизонтального кабеля в аппаратный.</li>
+<li><b>Монтажная рамка</b> с декоративной лицевой панелью.</li>
+<li><b>Розеточный модуль</b> — гнездо RJ-45 с платой и IDC-контактами сзади.</li>
+</ol>
+<p><b>Виды</b>: встроенные (в стену), накладные (на стену), в кабель-канал; одинарные, двойные (стандарт рабочего места), многомодульные.</p>
+<h4>Требования к установке</h4>
+<ul>
+<li>Плотность: 1 рабочее место на <b>10 м²</b>; в труднодоступных местах — минимум 2 отдельные точки.</li>
+<li>На одной высоте с электророзетками (обычно 30–90 см от пола), расстояние до них в пределах 1 м.</li>
+<li>Защита окончаний, соблюдение радиуса изгиба, укладка запаса кабеля.</li>
+</ul>`},
+{id:19,t:"Телекоммуникационные шкафы и стойки. Расположение оборудования. Вспомогательное оборудование.",tags:["19 дюймов","1U","шкаф"],a:`
+<h4>Назначение и отличия</h4>
+<ul>
+<li><b>Шкаф</b> — закрытая конструкция с дверцами и замком: для мест общего доступа (коридоры, офисы), защита от хищения, пыли, несанкционированного доступа.</li>
+<li><b>Стойка</b> — открытая рама: компактное, хорошо вентилируемое крепление в изолированных серверных/кроссовых без доступа посторонних.</li>
+</ul>
+<h4>Размеры и размещение</h4>
+<ul>
+<li>Ширина монтажного профиля — <span class="hl">19 дюймов</span>; глубина 600–1000 мм. Высота в юнитах: <span class="hl">1U = 44,45 мм</span> (шкафы 9U, 12U, 18U, 24U, 42U…).</li>
+<li>Перед монтажом — схема расположения, сумма высоты всех устройств + <b>резерв юнитов</b> для вентиляции и расширения.</li>
+<li><b>Самое тяжёлое (ИБП, серверы) — вниз</b> для устойчивости; выше — коммутаторы, роутеры, патч-панели.</li>
+</ul>
+<h4>Вспомогательное оборудование</h4>
+<ul>
+<li><b>Патч-панели</b> — пассивные, 24/48 портов RJ-45, 1U, для терминирования кабелей.</li>
+<li><b>Кабельные организаторы</b> — горизонтальные/вертикальные направляющие для укладки патч-кордов.</li>
+<li><b>Блоки розеток (PDU)</b> — электропитание внутри шкафа.</li>
+<li><b>Вентиляторные модули</b>, полки (стационарные/выдвижные), щёточные кабельные вводы, шины заземления.</li>
+</ul>`},
+{id:20,t:"Кроссировка кабеля. Процесс кроссировки на телекоммуникационной панели.",tags:["IDC","патч-панель","крone"],a:`
+<p><b>Кроссировка (терминирование)</b> — расшивка жил кабеля к контактам <b>IDC</b> (Insulation Displacement Contact) на обратной стороне патч-панели или розетки.</p>
+<p><b>Зачем:</b> патч-панель — пассивный элемент (спереди RJ-45, сзади IDC, электрически соединены). Защищает порты дорогого активного оборудования при частых переключениях, снижает затраты и ошибки монтажа.</p>
+<h4>Пошаговый процесс</h4>
+<ol>
+<li><b>Подготовка</b>: завести маркированные кабели с тыльной стороны, зафиксировать на заднем организаторе (стяжки без перетяжки).</li>
+<li><b>Снятие изоляции</b>: внешняя оболочка на 3–5 см, не повреждая изоляцию проводников.</li>
+<li><b>Укладка жил</b>: расплести пары не более чем на <span class="hl">13 мм</span> от контакта (сохранение характеристик категории), уложить в пазы IDC по цветовой маркировке панели (обычно <b>T568B</b>).</li>
+<li><b>Забивка ударным инструментом</b> (кросс-нож типа <b>110 или Krone</b>): жила вдавливается в V-образный контакт, который прорезает изоляцию и создаёт газонепроницаемый контакт; встроенный нож отрезает лишний хвост.</li>
+<li><b>Закрытие и тест</b>: защитные колпачки, маркировка портов, проверка каждой линии кабельным тестером.</li>
+</ol>`},
+{id:21,t:"Базовая конфигурация маршрутизаторов и коммутаторов. Пароли и привилегии пользователей.",tags:["enable secret","privilege","уровни 0–15"],a:`
+<h4>Принципы базовой конфигурации</h4>
+<ol>
+<li>Смена имени (<span class="mono">hostname</span>) — идентификация и ключи SSH.</li>
+<li><span class="mono">no ip domain-lookup</span> — отключение DNS-разрешения опечаток.</li>
+<li>Надёжные пароли: привилегированный режим, консоль, VTY.</li>
+<li><span class="mono">service password-encryption</span> — шифрование открытых паролей (слабый Type 7).</li>
+<li>Баннер <span class="mono">banner motd</span>, время <span class="mono">clock timezone</span>, IP интерфейсов + no shutdown, сохранение <span class="mono">copy run start</span>.</li>
+</ol>
+<h4>Способы конфигурации паролей</h4>
+<ul>
+<li><b>enable secret</b> — хэш MD5/SHA (вместо устаревшего enable password — открытый текст/Type 7).</li>
+<li><b>Локальная база</b>: <span class="mono">username &lt;имя&gt; privilege &lt;уровень&gt; secret &lt;пароль&gt;</span> + <span class="mono">login local</span> на console/vty (или aaa new-model + aaa authentication login default local).</li>
+</ul>
+<h4>Уровни привилегий 0–15</h4>
+<ul>
+<li><b>0</b> — минимум (logout, enable, disable, help, exit).</li>
+<li><b>1</b> — пользовательский режим по умолчанию (&gt;).</li>
+<li><b>2–14</b> — настраиваемые права мониторинга/частичной конфигурации.</li>
+<li><b>15</b> — полные права администратора (#).</li>
+</ul>
+<pre>R1(config)# enable secret SuperRootPass
+R1(config)# username junior privilege 8 secret JunPass
+R1(config)# privilege exec level 8 show running-config
+R1(config)# privilege exec level 8 configure terminal
+R1(config)# privilege configure level 8 interface FastEthernet
+R1(config)# privilege interface level 8 ip
+R1(config)# line vty 0 15
+R1(config-line)# login local</pre>`},
+{id:22,t:"Назначение NAT. Конфигурация статического и динамического NAT. Примеры.",tags:["NAT","RFC 1918","pool"],a:`
+<p><b>NAT</b> — преобразование частных (RFC 1918) адресов LAN в публичные при выходе в Интернет и обратно. Решает нехватку публичных IPv4 и скрывает внутреннюю топологию.</p>
+<p><b>4 типа адресов:</b> Inside Local (частный внутри), Inside Global (публичный, виден снаружи), Outside Local / Outside Global (внешний узел).</p>
+<h4>Принципы конфигурации</h4>
+<ol>
+<li>Разметить границы: <span class="mono">ip nat inside</span> (в LAN) / <span class="mono">ip nat outside</span> (в Интернет).</li>
+<li><b>Статический NAT</b>: жёсткое сопоставление <span class="hl">1-в-1</span>. Для публикации серверов (Web, Mail, FTP) по постоянному адресу.</li>
+<li><b>Динамический NAT</b>: <span class="hl">N-в-M</span> — адреса из ACL получают свободный публичный IP из пула (ip nat pool). Пул исчерпан → новые хосты ждут.</li>
+</ol>
+<pre>! Разметка интерфейсов:
+R1(config)# interface Fa0/0
+R1(config-if)# ip nat inside
+R1(config)# interface Fa0/1
+R1(config-if)# ip nat outside
+
+! Static NAT (сервер 192.168.1.10 -&gt; 37.45.5.10):
+R1(config)# ip nat inside source static 192.168.1.10 37.45.5.10
+
+! Dynamic NAT (192.168.1.0/24 -&gt; пул 37.45.5.20–30):
+R1(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+R1(config)# ip nat pool PUB_POOL 37.45.5.20 37.45.5.30 netmask 255.255.255.0
+R1(config)# ip nat inside source list 1 pool PUB_POOL
+
+! Проверка:
+R1# show ip nat translations</pre>`},
+{id:23,t:"Назначение NAT. Конфигурация статического и динамического PAT. Примеры.",tags:["PAT","overload","port forwarding"],a:`
+<p><b>PAT (Port Address Translation / NAPT)</b>: обычный NAT требует по публичному IP на каждый активный хост. PAT транслирует ещё и <span class="hl">номер порта источника (TCP/UDP)</span> — тысячи внутренних устройств выходят через <b>один</b> публичный IP (сессии различаются портами в таблице трансляций).</p>
+<h4>Принципы конфигурации</h4>
+<ol>
+<li>Разметить inside/outside интерфейсы.</li>
+<li><b>Статический PAT (проброс портов)</b>: обращения к конкретному порту публичного IP → локальный IP:порт сервера. Разные сервисы (HTTP, FTP) за одним публичным IP на разных ПК.</li>
+<li><b>Динамический PAT (Overload)</b>: адреса из ACL транслируются в IP внешнего интерфейса (или пула) с подменой портов — ключевое слово <span class="mono">overload</span>.</li>
+</ol>
+<pre>! Разметка: Fa0/0 -&gt; ip nat inside | Fa0/1 -&gt; ip nat outside
+
+! Static PAT (TCP 80 на веб-сервер 192.168.1.10:80):
+R1(config)# ip nat inside source static tcp 192.168.1.10 80 37.45.5.1 80
+
+! Dynamic PAT (вся LAN через IP интерфейса Fa0/1):
+R1(config)# access-list 10 permit 192.168.1.0 0.0.0.255
+R1(config)# ip nat inside source list 10 interface Fa0/1 overload
+
+! Проверка:
+R1# show ip nat translations</pre>`},
+{id:24,t:"Стандарты беспроводных сетей. Отличия частотных диапазонов. Оборудование WLAN.",tags:["802.11","Wi-Fi","CSMA/CA"],a:`
+<p><b>IEEE 802.15</b> — WPAN (Bluetooth, 1–100 м); <b>IEEE 802.11</b> — WLAN/Wi-Fi, метод доступа <b>CSMA/CA</b> (избегание коллизий).</p>
+<table class="wide"><tr><th>Стандарт</th><th>Диапазон</th><th>Макс. скорость</th><th>Особенности</th></tr>
+<tr><td>802.11a</td><td>5 ГГц</td><td>54 Мбит/с</td><td>Меньше радиус, хуже через стены, несовместим с b/g</td></tr>
+<tr><td>802.11b</td><td>2,4 ГГц</td><td>11 Мбит/с</td><td>Больше дальность внутри зданий</td></tr>
+<tr><td>802.11g</td><td>2,4 ГГц</td><td>54 Мбит/с</td><td>Совместим с b</td></tr>
+<tr><td>802.11n (Wi-Fi 4)</td><td>2,4 и 5 ГГц</td><td>150–600 Мбит/с</td><td>MIMO, каналы 20/40 МГц, до 70 м</td></tr>
+<tr><td>802.11ac (Wi-Fi 5)</td><td>5 ГГц</td><td>450–1300+ Мбит/с</td><td>Каналы 80/160 МГц, MU-MIMO</td></tr>
+<tr><td>802.11ax (Wi-Fi 6)</td><td>2,4/5/6 ГГц</td><td>до 9,6 Гбит/с</td><td>OFDMA, высокая плотность клиентов</td></tr>
+<tr><td>802.11ad (WiGig)</td><td>2,4/5/60 ГГц</td><td>до 7 Гбит/с</td><td>Малые дистанции, прямая видимость</td></tr></table>
+<h4>Отличия диапазонов</h4>
+<ul>
+<li><b>2,4 ГГц</b>: лучше проходит стены (больше покрытие), но перегружен помехами (Bluetooth, СВЧ, соседние сети); всего <span class="hl">3 непересекающихся канала: 1, 6, 11</span>.</li>
+<li><b>5 ГГц</b>: больше непересекающихся каналов, выше скорость, меньше помех; сильнее затухает в стенах → больше AP.</li>
+<li><b>60 ГГц</b>: огромная полоса до 7 Гбит/с, практически в пределах одной комнаты (прямая видимость).</li>
+</ul>
+<h4>Оборудование WLAN</h4>
+<ul>
+<li><b>Беспроводные адаптеры</b> (встроенные, USB/PCIe, напр. WPC300N).</li>
+<li><b>Точки доступа (AP)</b> — концентрируют клиентов, подключаются кабелем (обычно PoE) к Ethernet.</li>
+<li><b>Беспроводные маршрутизаторы</b> (SOHO: роутер+свитч+AP, напр. WRT300N).</li>
+<li><b>Контроллеры WLAN (WLC)</b> — централизованное управление множеством AP.</li>
+</ul>`},
+{id:25,t:"Планирование беспроводной сети. Обязательные мероприятия. Конфигурация беспроводных и проводных маршрутизаторов.",tags:["Site Survey","роуминг","WPA2"],a:`
+<h4>Обязательные мероприятия при планировании WLAN</h4>
+<ol>
+<li><b>Радиообследование (Site Survey)</b>: план здания, материалы стен (бетон/металл гасят 5 ГГц), источники помех, скопления пользователей.</li>
+<li><b>Расчёт числа и размещения AP</b>: непрерывное покрытие с перекрытием зон <span class="hl">15–20%</span> для бесшовного роуминга.</li>
+<li><b>Частотно-территориальное планирование</b>: непересекающиеся каналы (2,4 ГГц — 1, 6, 11), ширина 20/40 МГц, соседние AP без взаимных помех.</li>
+<li><b>Ёмкость и питание</b>: число одновременных клиентов на AP, витая пара с PoE.</li>
+<li><b>Безопасность</b>: WPA2/WPA3-AES, гостевая сеть в отдельном VLAN, MAC-фильтрация, скрытие SSID.</li>
+</ol>
+<h4>Конфигурация беспроводного роутера (WRT300N, веб http://192.168.0.1, admin)</h4>
+<ol>
+<li><b>Administration</b>: сменить пароль роутера, обновить прошивку.</li>
+<li><b>Setup</b>: WAN (DHCP/Static), LAN IP, DHCP-сервер, резервирование IP по MAC.</li>
+<li><b>Wireless → Basic</b>: режим (N-only/Mixed), SSID, ширина 20/40 МГц, канал; отключить SSID Broadcast для скрытия.</li>
+<li><b>Wireless Security</b>: WPA2-Personal (AES) + сложный ключ.</li>
+<li><b>Wireless MAC Filter</b>: Permit/Prevent по списку MAC.</li>
+</ol>
+<p><b>Проводной роутер (Cisco IOS CLI)</b>: консоль/SSH → hostname, пароли, IP интерфейсов + no shutdown, маршрутизация (ip route), службы (DHCP, NAT, ACL), сохранение copy run start.</p>`},
+{id:26,t:"Назначение VLAN, достоинства и недостатки. Стандарт передачи данных в VLAN. Примеры топологий.",tags:["VLAN","802.1Q","broadcast domain"],a:`
+<p><b>VLAN</b> — логическая сеть, объединяющая группу устройств с общими требованиями в один широковещательный домен <b>независимо от физического расположения</b>. Настраивается на коммутаторах и маршрутизаторах.</p>
+<h4>Достоинства</h4>
+<ol>
+<li>Лёгкое перемещение/добавление устройств (логическое переключение без перекладки кабелей).</li>
+<li>Административный контроль и безопасность: изоляция отделов, меж-VLAN только через L3 с ACL.</li>
+<li>Меньше потребление полосы: дробление большого широковещательного домена на малые.</li>
+<li>Снижение непроизводительной нагрузки на ЦП сетевых устройств.</li>
+<li>Локализация и предотвращение широковещательных штормов.</li>
+</ol>
+<h4>Недостатки</h4>
+<ul><li>Усложнение администрирования и диагностики.</li>
+<li>Обмен между VLAN невозможен без роутера или L3-коммутатора.</li>
+<li>Риск <b>VLAN Hopping</b> при настройках по умолчанию (dynamic auto, native vlan 1).</li></ul>
+<p><b>Стандарт:</b> <span class="hl">IEEE 802.1Q</span> — открытый, 4-байтовый тег с VID в Ethernet-кадре. Устаревший проприетарный Cisco — ISL (инкапсулирует кадр целиком).</p>
+<h4>Примеры топологий</h4>
+<ul>
+<li><b>Router-on-a-Stick</b>: один коммутатор с ПК разных VLAN + один транк 802.1Q к роутеру с сабинтерфейсами для меж-VLAN маршрутизации.</li>
+<li><b>Многоуровневая ЛВС</b>: этажные коммутаторы доступа ↔ транки 802.1Q ↔ L3-коммутатор распределения/ядра; единые VLAN по всему зданию.</li>
+</ul>`},
+{id:27,t:"Передача кадра в VLAN. Рисунок и поля Ethernet-кадра с тегом 802.1Q. Примеры.",tags:["802.1Q","TPID","Native VLAN"],a:`
+<h4>Кадр с тегом 802.1Q (тег между MAC источника и Type/Length; мин. 68 Б, макс. 1522 Б)</h4>
+<table class="wide"><tr><th>Преамбула+SFD 8Б</th><th>MAC назн. 6Б</th><th>MAC ист. 6Б</th><th>Тег 802.1Q 4Б</th><th>Type 2Б</th><th>Данные 46–1500Б</th><th>FCS 4Б</th></tr>
+<tr><td>синхронизация</td><td>получатель</td><td>отправитель</td><td>TPID 2Б + TCI 2Б</td><td>0x0800…</td><td>пакет L3</td><td>CRC (пересчёт)</td></tr></table>
+<h4>Поля тега (4 байта = 32 бита)</h4>
+<ul>
+<li><b>TPID</b> (16 бит): всегда <span class="hl">0x8100</span> — кадр тегирован по 802.1Q.</li>
+<li><b>TCI</b> (16 бит): <b>PCP/CoS</b> (3 бита) — приоритет 0–7 (CoS 5 для VoIP); <b>DEI/CFI</b> (1 бит); <b>VID</b> (12 бит) — номер VLAN <span class="hl">1–4094</span> (0 и 4095 зарезервированы).</li>
+</ul>
+<h4>Процесс передачи (ПК1 на SW1 → ПК2 на SW2, VLAN 10)</h4>
+<ol>
+<li>Конечные устройства <b>не знают о VLAN</b>: ПК1 шлёт обычный нетегированный кадр на access-порт Fa2/1 (VLAN 10) коммутатора SW1.</li>
+<li>SW1 добавляет тег 802.1Q с <b>VID=10</b>, пересчитывает FCS, отправляет через trunk-порт Gi1/1 на SW2.</li>
+<li>SW2 по VID=10 и CAM-таблице находит ПК2 за access-портом Fa2/1, <b>удаляет тег</b> и передаёт ПК2 нетегированный кадр.</li>
+</ol>
+<div class="note"><b>Native VLAN:</b> на транке один служебный Native VLAN (по умолч. 1, рекомендуется менять на неиспользуемый, напр. 99). Кадры Native VLAN идут по транку <b>без тега</b>; любой нетегированный кадр на транке относится к Native VLAN.</div>`},
+{id:28,t:"Согласование состояния портов коммутаторов. Принципы конфигурации VLAN. Примеры.",tags:["DTP","access/trunk","nonegotiate"],a:`
+<p><b>DTP</b> — проприетарный протокол Cisco: порты автоматически договариваются о режиме (access/trunk). 4 состояния: <b>static access, static trunk, dynamic auto</b> (по умолчанию на многих свитчах), <b>dynamic desirable</b>.</p>
+<table class="wide"><tr><th>Порт 1 \ Порт 2</th><th>Dynamic auto</th><th>Dynamic desirable</th><th>Trunk</th><th>Access</th></tr>
+<tr><td>Dynamic auto</td><td>Access</td><td>Trunk</td><td>Trunk</td><td>Access</td></tr>
+<tr><td>Dynamic desirable</td><td>Trunk</td><td>Trunk</td><td>Trunk</td><td>Access</td></tr>
+<tr><td>Trunk</td><td>Trunk</td><td>Trunk</td><td>Trunk</td><td>Limited connectivity</td></tr>
+<tr><td>Access</td><td>Access</td><td>Access</td><td>Limited connectivity</td><td>Access</td></tr></table>
+<div class="note"><b>Уязвимость DTP:</b> порт в dynamic auto можно перевести в trunk поддельным DTP-запросом (desirable) → доступ к трафику всех VLAN (<b>VLAN Hopping</b>). Защита: жёстко задавать access/trunk и отключать DTP — <span class="mono">switchport nonegotiate</span>.</div>
+<h4>Принципы конфигурации VLAN</h4>
+<ol><li>Создать VLAN и задать имя.</li><li>Клиентские порты → access + привязка к VLAN.</li><li>Межкоммутаторные → trunk, сменить native vlan, ограничить allowed vlan, отключить DTP.</li><li>SVI (interface vlan N) для управления.</li></ol>
+<pre>SW1(config)# vlan 81
+SW1(config-vlan)# name USERS
+SW1(config)# interface range Fa0/1 - 10
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 81
+SW1(config-if-range)# switchport nonegotiate
+SW1(config)# interface Gi0/1
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk native vlan 99
+SW1(config-if)# switchport trunk allowed vlan 81,99
+SW1(config-if)# switchport nonegotiate
+! Проверка: show vlan brief | show interfaces trunk</pre>`},
+{id:29,t:"Роли коммутаторов по протоколу VTP. Уязвимости протокола VTP.",tags:["VTP","revision","vlan.dat"],a:`
+<p><b>VTP</b> — проприетарный L2-протокол Cisco для централизованного создания/удаления/переименования VLAN в пределах домена (<span class="mono">vtp domain</span>). База VLAN — во флеш-памяти в файле <span class="mono">vlan.dat</span> (не стирается при erase startup-config!).</p>
+<table class="wide"><tr><th>Роль</th><th>Создание VLAN</th><th>Объявления</th><th>Обновление БД</th><th>Хранение</th></tr>
+<tr><td><b>Server</b> (по умолч.)</td><td>Да (для домена)</td><td>Генерирует Summary и Subset</td><td>Да (от серверов/клиентов с высшей ревизией)</td><td>vlan.dat</td></tr>
+<tr><td><b>Client</b></td><td>Нет</td><td>Только ретранслирует</td><td>Да (синхронизируется)</td><td>vlan.dat</td></tr>
+<tr><td><b>Transparent</b></td><td>Да (локально)</td><td>Пропускает чужие транзитом</td><td>Нет (ревизия всегда 0)</td><td>NVRAM</td></tr></table>
+<p><b>Типы объявлений:</b> Summary (раз в 5 минут или при изменении: имя домена + номер ревизии), Subset (подробный список VLAN).</p>
+<h4>Уязвимости</h4>
+<ol>
+<li><b>Раскрытие топологии VLAN</b>: по умолчанию Server без домена и пароля. Злоумышленник с тем же доменом (подсмотренным в трафике) получает все объявления со списком VLAN.</li>
+<li><b>Перезапись базы VLAN (DoS)</b>: принимается база с <span class="hl">наибольшим номером ревизии</span>. Подключение старого/поддельного коммутатора (Server/Client, тот же домен, высшая ревизия) мгновенно перезапишет или удалит все VLAN во всей сети!</li>
+</ol>
+<div class="note"><b>Защита:</b> vtp mode transparent (или VTPv3 с паролем vtp password).</div>`},
+{id:30,t:"DNS-сервер, процесс установления соединения по DNS. Структура запросов и ответов.",tags:["DNS","рекурсия","RR"],a:`
+<p><b>DNS</b> — распределённая иерархическая БД: доменные имена → IP. Порт <b>UDP 53</b> (обычные запросы), <b>TCP 53</b> (передача зон, ответы &gt; 512 Б).</p>
+<h4>Процесс разрешения имени</h4>
+<ol>
+<li>Приложение → локальный резолвер ОС: проверяются кэш DNS и файл hosts.</li>
+<li>Не найдено → <b>рекурсивный запрос</b> на настроенный DNS-сервер (по DHCP или статически).</li>
+<li>Сервер проверяет кэш и зоны; нет записи → цепочка <b>итеративных запросов</b>: корневой сервер (.) → TLD (.by) → авторитативный сервер домена.</li>
+<li>Ответ возвращается клиенту и кэшируется на время <b>TTL</b> записи.</li>
+</ol>
+<h4>Структура сообщений DNS</h4>
+<ol>
+<li><b>Header (12 Б)</b>: ID транзакции (связывает запрос/ответ), флаги (QR: 0 запрос/1 ответ; Opcode; AA — авторитативный; RD — рекурсия желательна; RA — доступна; RCODE: 0 OK, 3 NXDOMAIN), счётчики секций.</li>
+<li><b>Question</b>: QNAME (имя), QTYPE (тип), QCLASS (обычно IN).</li>
+<li><b>Answer</b>: ресурсные записи (RR): Имя, Тип, Класс, TTL, длина, RDATA (напр. IPv4).</li>
+<li><b>Authority</b>: ссылки на авторитативные NS-серверы.</li>
+<li><b>Additional</b>: вспомогательные данные (IP этих NS).</li>
+</ol>
+<p><b>Типы записей:</b> A (имя→IPv4), AAAA (→IPv6), CNAME (псевдоним), MX (почта), NS (DNS домена), PTR (IP→имя, ping -a), SOA (начало зоны). Проверка: <span class="mono">nslookup &lt;домен&gt;</span>.</p>`},
+{id:31,t:"Установление соединения с HTTP-сервером. Структура запросов/ответов. Методы. Классы кодов ответа.",tags:["HTTP","3-way handshake","коды"],a:`
+<p><b>HTTP (TCP 80)</b> — прикладной протокол «запрос–ответ» для гипертекста и медиа. <b>HTTPS (TCP 443)</b> шифрует поток через SSL/TLS.</p>
+<h4>Процесс (открытие http://belohttp.by/index.html)</h4>
+<ol>
+<li>Браузер извлекает домен из URL → через <b>DNS (UDP 53)</b> узнаёт IP.</li>
+<li><b>TCP трёхстороннее рукопожатие</b> на порт 80: SYN → SYN,ACK → ACK (при HTTPS далее TLS-рукопожатие).</li>
+<li>HTTP-запрос <span class="mono">GET /index.html HTTP/1.1</span> → ответ <span class="mono">HTTP/1.1 200 OK</span> + HTML.</li>
+</ol>
+<h4>Структура сообщений</h4>
+<ul>
+<li><b>Запрос</b>: стартовая строка (Метод URI Версия) → заголовки (Host, User-Agent, Accept) → пустая строка → тело (опционально, POST/PUT).</li>
+<li><b>Ответ</b>: строка статуса (Версия Код Пояснение) → заголовки (Content-Type, Content-Length, Server) → пустая строка → тело (HTML, JSON, файл).</li>
+</ul>
+<p><b>Методы:</b> GET (запросить), POST (отправить данные/создать), PUT (заменить целиком), PATCH (частично обновить), DELETE (удалить), HEAD (только заголовки), OPTIONS (допустимые методы).</p>
+<h4>Классы кодов</h4>
+<ul>
+<li><b>1xx</b> информационные: 100 Continue.</li>
+<li><b>2xx</b> успех: 200 OK, 201 Created.</li>
+<li><b>3xx</b> перенаправление: 301 Moved Permanently, 302 Found.</li>
+<li><b>4xx</b> ошибка клиента: 400 Bad Request, 401 Unauthorized, 403 Forbidden, <b>404 Not Found</b>.</li>
+<li><b>5xx</b> ошибка сервера: 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable.</li>
+</ul>`},
+{id:32,t:"Соответствие протоколов и портов (HTTP, HTTPS, DNS, DHCP, FTP, TFTP, SMTP, POP, IMAP). NTP: принципы и конфигурация.",tags:["порты","NTP","stratum"],a:`
+<table class="wide"><tr><th>Протокол</th><th>Транспорт / порт</th><th>Назначение</th></tr>
+<tr><td>HTTP</td><td>TCP 80</td><td>Веб в открытом виде</td></tr>
+<tr><td>HTTPS</td><td>TCP 443</td><td>HTTP поверх SSL/TLS</td></tr>
+<tr><td>DNS</td><td>UDP/TCP 53</td><td>Имена (UDP — запросы, TCP — зоны)</td></tr>
+<tr><td>DHCP</td><td>UDP 67 сервер / 68 клиент</td><td>Динамическая выдача IP-параметров</td></tr>
+<tr><td>FTP</td><td>TCP 21 управление / 20 данные</td><td>Файлы с авторизацией</td></tr>
+<tr><td>TFTP</td><td>UDP 69</td><td>Простая передача без авторизации (бэкапы, VoIP)</td></tr>
+<tr><td>SMTP</td><td>TCP 25 (465/587)</td><td>Отправка почты</td></tr>
+<tr><td>POP3</td><td>TCP 110 (995 SSL)</td><td>Получение с удалением с сервера</td></tr>
+<tr><td>IMAP</td><td>TCP 143 (993 SSL)</td><td>Синхронизация копий (хранятся на сервере)</td></tr></table>
+<p><b>NTP (UDP 123)</b> — синхронизация часов устройств с точностью до миллисекунд. Единое время критично для Syslog, расследования инцидентов, сертификатов.</p>
+<p><b>Принцип:</b> иерархия <b>Stratum</b>: 0 — эталон (атомные часы/GPS), 1 — сервер при Stratum 0, 2–15 — синхронизируются от вышестоящего, 16 — не синхронизирован. Защита от подмены — <b>MD5-аутентификация</b> по доверенным ключам.</p>
+<pre>R1(config)# clock timezone MSK 3 0
+R1(config)# ntp authenticate
+R1(config)# ntp authentication-key 505 md5 SecretNtpPass
+R1(config)# ntp trusted-key 505
+R1(config)# ntp server 10.8.91.14 key 505
+R1(config)# ntp update-calendar
+! Проверка: show clock | show ntp status | show ntp associations</pre>`},
+{id:33,t:"Протокол DHCP. Структура заголовка. Принципы передачи данных. Способы конфигурации.",tags:["DORA","option 150","пул"],a:`
+<p><b>DHCP</b> — прикладной протокол (<b>UDP 67</b> сервер, <b>UDP 68</b> клиент): автоматически выдаёт IP, маску, шлюз, DNS и опции (напр. <b>option 150</b> — IP TFTP для IP-телефонов).</p>
+<h4>Процесс DORA</h4>
+<ol>
+<li><b>Discover</b>: клиент без IP (источник 0.0.0.0) шлёт broadcast 255.255.255.255 — поиск сервера.</li>
+<li><b>Offer</b>: сервер(ы) предлагают свободный IP, маску, время аренды (Lease).</li>
+<li><b>Request</b>: клиент широковещательно подтверждает выбор одного предложения (остальные сервера уведомляются об отказе).</li>
+<li><b>ACK</b>: сервер закрепляет IP за MAC клиента и передаёт все параметры.</li>
+</ol>
+<h4>Заголовок DHCP</h4>
+<p><b>Op</b> (1 — запрос, 2 — ответ), <b>Htype/Hlen</b> (Ethernet=1, 6 Б), <b>Hops</b> (ретрансляции), <b>Xid</b> (ID транзакции), <b>Secs/Flags</b> (в т.ч. Broadcast), <b>Ciaddr</b> (текущий IP клиента), <b>Yiaddr</b> (предлагаемый IP), <b>Siaddr</b> (следующий сервер/TFTP), <b>Giaddr</b> (DHCP Relay), <b>Chaddr</b> (MAC клиента, 16 Б), <b>Options</b> (тип DORA, маска, шлюз, DNS, аренда).</p>
+<h4>Способы конфигурации</h4>
+<p>1) Выделенный сервер (Windows/Linux/Server-PT: Services → DHCP); 2) беспроводной роутер (Setup → DHCP Server); 3) Cisco IOS:</p>
+<pre>R1(config)# ip dhcp excluded-address 10.8.81.1 10.8.81.10
+R1(config)# ip dhcp pool POOL_VLAN81
+R1(dhcp-config)# network 10.8.81.0 255.255.255.0
+R1(dhcp-config)# default-router 10.8.81.1
+R1(dhcp-config)# dns-server 10.8.91.11
+! Проверка: show ip dhcp binding | show ip dhcp pool</pre>`},
+{id:34,t:"Протоколы TCP и UDP. Рисунки и описание полей заголовков.",tags:["TCP","UDP","флаги"],a:`
+<p><b>TCP (прот. 6)</b> — с установлением соединения (3-way handshake), гарантированной доставкой, восстановлением порядка, повторной передачей, управлением потоком. <b>UDP (прот. 17)</b> — без соединения, подтверждений и повторов; минимальные задержки (DNS, DHCP, TFTP, VoIP/RTP).</p>
+<h4>Заголовок TCP (мин. 20 байт)</h4>
+<table class="wide"><tr><th>Порт источника (16)</th><th>Порт назначения (16)</th></tr>
+<tr><td colspan="2">Sequence Number (32 бита)</td></tr>
+<tr><td colspan="2">Acknowledgment Number (32 бита)</td></tr>
+<tr><td>Data Offset 4б + Резерв 6б + Флаги 6б (URG ACK PSH RST SYN FIN)</td><td>Window (16 бит)</td></tr>
+<tr><td>Checksum (16 бит)</td><td>Urgent Pointer (16 бит)</td></tr></table>
+<ul>
+<li><b>Порты</b> — идентификация процессов/приложений.</li>
+<li><b>Sequence</b> — номер первого байта данных (старт со случайного ISN); <b>Acknowledgment</b> — следующий ожидаемый байт (Seq+1 при рукопожатии).</li>
+<li><b>Data Offset</b> — длина заголовка в 32-битных словах.</li>
+<li><b>Флаги</b>: URG (срочные), ACK (подтверждение), PSH (сразу приложению), RST (аварийный сброс), SYN (синхронизация ISN), FIN (корректное завершение).</li>
+<li><b>Window</b> — сколько байт получатель готов принять без подтверждения; <b>Checksum</b> — ошибки; <b>Urgent Pointer</b> — смещение срочных данных.</li>
+</ul>
+<h4>Заголовок UDP (всегда 8 байт)</h4>
+<table><tr><th>Порт ист. (16)</th><th>Порт назн. (16)</th><th>Длина (16)</th><th>Checksum (16)</th></tr></table>
+<p><b>Порт источника</b> опционален; <b>Длина</b> = заголовок 8 Б + данные; <b>Checksum</b> — целостность дейтаграммы.</p>`},
+{id:35,t:"Протокол SIP. Процесс установления соединения по SIP.",tags:["SIP","SDP","RTP"],a:`
+<p><b>SIP</b> — текстовый (похож на HTTP) протокол сигнализации для организации, изменения и завершения мультимедийных сеансов (VoIP, видео). Порты <b>UDP/TCP 5060</b> (TLS 5061). SIP — только <b>сигнализация</b>; голос/видео — отдельно по <b>RTP</b> (кодеки G.711 — 64 кбит/с, G.729 — 8 кбит/с).</p>
+<p><b>Методы:</b> REGISTER (регистрация абонента), INVITE (приглашение), ACK (подтверждение), BYE (завершение), CANCEL (отмена до ответа), OPTIONS (параметры).</p>
+<h4>Процесс соединения (А → Б)</h4>
+<ol>
+<li><b>Регистрация</b>: оба абонента шлют REGISTER на SIP-сервер (Proxy/Registrar), сообщая свой IP.</li>
+<li><b>INVITE</b>: А отправляет приглашение с описанием кодеков и портов в теле <b>SDP</b> через сервер абоненту Б.</li>
+<li><b>100 Trying / 180 Ringing</b>: сервер отвечает Trying, телефон Б звенит и возвращает Ringing (А слышит гудки).</li>
+<li><b>200 OK + ACK</b>: Б снимает трубку → 200 OK со своими SDP; А подтверждает ACK.</li>
+<li><b>RTP</b>: прямой двусторонний обмен медиапакетами (UDP) между А и Б.</li>
+<li><b>BYE</b>: любой абонент завершает вызов, вторая сторона отвечает 200 OK.</li>
+</ol>`},
+{id:36,t:"Протокол SCCP. Процесс установления соединения по SCCP.",tags:["SCCP","Skinny","CME","TCP 2000"],a:`
+<p><b>SCCP (Skinny)</b> — проприетарный бинарный облегчённый протокол сигнализации Cisco между IP-телефонами и сервером управления вызовами (<b>CME</b> на роутере или CUCM). Работает поверх <span class="hl">TCP, порт 2000</span>.</p>
+<p><b>Отличие от SIP:</b> весь интеллект — на сервере (АТС); телефон — «тонкий клиент»: сообщает о нажатиях кнопок и выполняет команды сервера (гудок, текст на экране, RTP-поток).</p>
+<h4>Регистрация и соединение</h4>
+<ol>
+<li><b>Параметры и конфиг</b>: телефон по DHCP получает IP, маску, шлюз и адрес TFTP (<b>option 150</b>), скачивает XML-конфигурацию.</li>
+<li><b>Регистрация</b>: TCP-соединение с портом 2000 сервера CME (ip source-address … port 2000), сообщение <b>Register</b> с MAC; CME проверяет базу <b>ephone</b> и назначает номер линии (<b>ephone-dn</b>).</li>
+<li><b>Инициация вызова</b>: снятие трубки → <b>OffHook</b>; набор цифр → <b>KeypadButton</b> на сервер.</li>
+<li><b>Соединение и медиа</b>: CME даёт целевому телефону команду звонить (<b>SetRinger</b>), после ответа — обоим <b>OpenReceiveChannel / StartMediaTransmission</b> с IP и портами друг друга. Голос <b>RTP (UDP) идёт напрямую между телефонами</b>, минуя АТС. Завершение: <b>OnHook</b>, RTP-поток закрывается.</li>
+</ol>`},
+{id:37,t:"Процесс настройки VoIP в локальных сетях. Примеры.",tags:["Voice VLAN","CME","ephone"],a:`
+<p>Настройка VoIP охватывает все уровни: физический (витая пара, PoE), канальный (Voice VLAN), сетевой (DHCP + option 150), прикладной (АТС Cisco CME).</p>
+<p><b>Зачем отдельный Voice VLAN:</b> 1) снижается риск перехвата голосовых пакетов; 2) повышенный приоритет QoS против задержек и «кваканья».</p>
+<h4>Этапы</h4>
+<ol>
+<li><b>Коммутатор</b>: создать голосовой VLAN, порты с поддержкой ПК (access vlan) и телефона (<span class="mono">switchport voice vlan 89</span> — телефон по CDP получает тег VLAN).</li>
+<li><b>Роутер (DHCP)</b>: пул голосовой подсети, шлюз, обязательная <b>option 150 ip &lt;IP_CME&gt;</b> (адрес TFTP/CME).</li>
+<li><b>Роутер (CME)</b>: telephony-service, лимиты (max-ephones, max-dn), адрес SCCP (ip source-address … port 2000), номера (ephone-dn + number), привязка аппаратов (ephone + mac-address + type + button).</li>
+</ol>
+<pre>! 1. Коммутатор:
+SW1(config)# vlan 89
+SW1(config-vlan)# name VOIP
+SW1(config)# interface range Fa0/1 - 5
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 81
+SW1(config-if-range)# switchport voice vlan 89
+SW1(config-if-range)# spanning-tree portfast
+
+! 2. Маршрутизатор (DHCP + CME):
+R1(config)# ip dhcp excluded-address 10.8.89.1 10.8.89.10
+R1(config)# ip dhcp pool VOIP_POOL
+R1(dhcp-config)# network 10.8.89.0 255.255.255.0
+R1(dhcp-config)# default-router 10.8.89.1
+R1(dhcp-config)# option 150 ip 10.8.89.1
+R1(config)# telephony-service
+R1(config-telephony)# max-ephones 25
+R1(config-telephony)# max-dn 25
+R1(config-telephony)# ip source-address 10.8.89.1 port 2000
+R1(config)# ephone-dn 1
+R1(config-ephone-dn)# number 50501
+R1(config)# ephone 1
+R1(config-ephone)# mac-address 0001.43A0.A7AC
+R1(config-ephone)# type 7960
+R1(config-ephone)# button 1:1
+! Проверка: show ephone (статус REGISTERED)</pre>`},
+{id:38,t:"Технология PoE: назначение, стандарты, классы, принципы использования. Примеры.",tags:["PoE","802.3af/at/bt","PSE/PD"],a:`
+<p><b>PoE</b> — передача питания (~48 В, диапазон 44–57 В) вместе с данными по витой паре (Cat 5e+) без отдельных силовых кабелей и розеток.</p>
+<table class="wide"><tr><th>Стандарт</th><th>Название</th><th>Мощность PSE (порт)</th><th>Мощность PD</th><th>Пары</th></tr>
+<tr><td>802.3af</td><td>PoE (Type 1)</td><td>15,4 Вт</td><td>12,95 Вт</td><td>2 пары</td></tr>
+<tr><td>802.3at</td><td>PoE+ (Type 2)</td><td>30 Вт</td><td>25,5 Вт</td><td>2 пары</td></tr>
+<tr><td>802.3bt</td><td>PoE++ (Type 3/4)</td><td>60 / 90 Вт</td><td>51 / 71,3 Вт</td><td>все 4 пары</td></tr></table>
+<h4>Классы мощности</h4>
+<p>Класс 0 — по умолч. (0,44–12,95 Вт); 1 — очень малый (до 3,84); 2 — малый (до 6,49); 3 — средний (до 12,95); 4 (802.3at) — до 25,5; 5–8 (802.3bt) — до 71,3 Вт.</p>
+<h4>Принцип безопасной подачи питания</h4>
+<ol>
+<li><b>Обнаружение (Detection)</b>: PSE (PoE-свитч/инжектор) подаёт слабое тестовое напряжение, ищет у PD эталонное сопротивление <span class="hl">~25 кОм</span>. Обычный ПК (нет 25 кОм) → питание <b>не подаётся</b>.</li>
+<li><b>Классификация</b>: PSE измеряет ток отклика PD → класс мощности (или по CDP/LLDP).</li>
+<li><b>Подача и мониторинг</b>: 48 В; при отключении кабеля или превышении тока питание мгновенно снимается.</li>
+</ol>
+<p><b>Примеры:</b> IP-телефоны (Cisco 7960 — один кабель), потолочные AP (Aironet — где нет розеток), IP-камеры (уличные с подогревом на PoE+/++), контроллеры СКУД.</p>`},
+{id:39,t:"Межсетевое экранирование и межсетевые экраны. Классификация систем фильтрации.",tags:["Firewall","stateful","NGFW"],a:`
+<p><b>Межсетевое экранирование</b> — комплекс аппаратных/программных средств для управления трафиком, предотвращения угроз и несанкционированного доступа, анализа уязвимостей.</p>
+<p><b>Межсетевой экран (МЭ, Firewall)</b> — оборудование/ПО для управления, инспекции и фильтрации трафика между доверенными и недоверенными сетями по настроенным правилам.</p>
+<h4>Классификация систем фильтрации</h4>
+<ol>
+<li><b>Канальная (L2)</b>: заголовки канального уровня (MAC, VLAN). Управляемые L2-коммутаторы (Port Security, MAC-ACL).</li>
+<li><b>Сетевая/пакетная (L3/L4)</b>: IP источника/назначения, протокол, порты TCP/UDP <b>без отслеживания сессии</b>. Стандартные и расширенные ACL.</li>
+<li><b>Сеансовая (Circuit-level)</b>: создаёт виртуальное соединение от внешнего IP, исключая прямое соединение с внутренним узлом (за счёт NAT).</li>
+<li><b>С контролем состояния (Stateful Inspection)</b>: анализ L4, отслеживание типов TCP-пакетов (SYN, ACK, FIN), порядковых номеров, <b>таблица состояний</b> активных исходящих соединений — обратно только ответы на легитимные сессии (Cisco ASA).</li>
+<li><b>Прикладная (L7, Application-level Gateway)</b>: анализ всех заголовков и содержимого данных; аутентификация, URL-фильтрация, антивирус, защита от DDoS. Proxy-фаерволы, <b>UTM</b> (МЭ+IDS/IPS+антивирус+веб-фильтр), <b>NGFW</b> (глубокий контроль приложений, облачная песочница).</li>
+</ol>`},
+{id:40,t:"Назначение DMZ, варианты организации. Рисунки сетей с разной организацией DMZ.",tags:["DMZ","периметр","security-level"],a:`
+<p><b>DMZ</b> — изолированный сегмент корпоративной сети для публично доступных серверов (Web, DNS, Mail, FTP).</p>
+<p><b>Назначение:</b> свободный доступ из Интернета к публичным сервисам, но изоляция от LAN: взлом сервера в DMZ не даёт прямого доступа к внутренним рабочим станциям и конфиденциальным серверам.</p>
+<h4>Варианты организации</h4>
+<p><b>1. Плоская сеть (без DMZ)</b> — всё за одним пограничным МЭ. Дёшево и просто, минимальная безопасность.</p>
+<div class="fig">[Интернет] &lt;--&gt; [Пограничный МЭ/Роутер] &lt;--&gt; [Общая LAN: Серверы + ПК]</div>
+<p><b>2. Один МЭ с DMZ</b> — минимум <span class="hl">3 интерфейса</span>: outside (sec 0), dmz (sec 50), inside (sec 100), как на Cisco ASA:</p>
+<div class="fig">[Интернет (outside, 0)] &lt;--&gt; [Cisco ASA] &lt;--&gt; [LAN (inside, 100)]
+                                |
+                    [DMZ (50): Web, DNS, Mail, FTP]</div>
+<p><b>3. Два МЭ и DMZ (наиболее безопасно)</b> — два независимых периметра (обычно разных производителей): внешний пускает только в DMZ, второй ограничивает трафик DMZ → LAN:</p>
+<div class="fig">[Интернет] &lt;--&gt; [Внешний МЭ] &lt;--&gt; [DMZ] &lt;--&gt; [Внутренний МЭ] &lt;--&gt; [LAN]</div>`},
+{id:41,t:"Конфигурация паролей и IP-адресов на Cisco ASA. Пример.",tags:["ASA","nameif","security-level"],a:`
+<p><b>Особенности ASA:</b> интерфейс привязывается к зоне параметром <span class="mono">nameif</span> (inside/outside/dmz) и уровнем доверия <span class="mono">security-level</span> (0 — внешняя … 100 — внутренняя). По умолчанию трафик разрешён <b>от большего уровня к меньшему</b>; обратно — только с ACL или инспекцией.</p>
+<p><b>Модели в Packet Tracer:</b> ASA 5505 — IP и зоны на interface Vlan N (физпорты: switchport access vlan N); ASA 5506-X — прямо на маршрутизируемых портах GigabitEthernet1/1… Дефолтные VLAN 1/2 и DHCP очищают (no nameif, no ip address).</p>
+<p><b>Пароли и SSH:</b> enable password (по умолч. пустой), username … password …, aaa authentication ssh console LOCAL, перечень доверенных IP (ssh &lt;IP&gt; &lt;маска&gt; inside).</p>
+<pre>ciscoasa(config)# hostname Firewall
+Firewall(config)# enable password AdmSecret
+Firewall(config)# username adminShved password UserSecret
+Firewall(config)# aaa authentication ssh console LOCAL
+Firewall(config)# ssh 10.8.87.11 255.255.255.255 inside
+Firewall(config)# ssh timeout 5
+
+Firewall(config)# interface GigabitEthernet1/1
+Firewall(config-if)# nameif inside
+Firewall(config-if)# security-level 100
+Firewall(config-if)# ip address 172.16.80.2 255.255.255.252
+Firewall(config-if)# no shutdown
+Firewall(config)# interface GigabitEthernet1/2
+Firewall(config-if)# nameif dmz
+Firewall(config-if)# security-level 50
+Firewall(config-if)# ip address 10.8.91.1 255.255.255.0
+Firewall(config-if)# no shutdown
+! Проверка: show ip address | show route</pre>`},
+{id:42,t:"Конфигурация NAT на Cisco ASA. Инспекция трафика. Пример.",tags:["ASA NAT","object network","MPF"],a:`
+<p><b>NAT на ASA (8.3+)</b>: объектное описание сети (<span class="mono">object network</span>: host/subnet) + правило трансляции внутри объекта (<span class="mono">nat (зона_ист,зона_назн) …</span>). LAN в Интернет — <b>Dynamic PAT</b> (dynamic interface); публикация серверов DMZ — <b>Static NAT</b>.</p>
+<p><b>Инспекция (MPF)</b>: даже inside(100)→outside(0) ASA по умолчанию <b>не отслеживает ответы ICMP</b> (и FTP/DNS). <span class="mono">inspect</span> включает Stateful-инспекцию: исходящие запросы запоминаются в таблице состояний, легитимные ответы пропускаются обратно.</p>
+<pre>! 1. Dynamic PAT (LAN под внешним IP ASA):
+Firewall(config)# object network OBJ_LAN_PAT
+Firewall(config-network-object)# subnet 10.8.0.0 255.255.0.0
+Firewall(config-network-object)# nat (inside,outside) dynamic interface
+
+! 2. Static NAT (сервер DMZ 10.8.91.10 -&gt; 37.45.5.10):
+Firewall(config)# object network OBJ_WEB_DMZ
+Firewall(config-network-object)# host 10.8.91.10
+Firewall(config-network-object)# nat (dmz,outside) static 37.45.5.10
+
+! 3. ACL для доступа извне к серверу DMZ:
+Firewall(config)# access-list OUT_TO_DMZ extended permit tcp any host 37.45.5.10 eq www
+Firewall(config)# access-group OUT_TO_DMZ in interface outside
+
+! 4. Инспекция:
+Firewall(config)# class-map INSPECT
+Firewall(config-cmap)# match default-inspection-traffic
+Firewall(config)# policy-map GL_POL
+Firewall(config-pmap)# class INSPECT
+Firewall(config-pmap-c)# inspect icmp
+Firewall(config-pmap-c)# inspect dns
+Firewall(config-pmap-c)# inspect http
+Firewall(config-pmap-c)# inspect ftp
+Firewall(config)# service-policy GL_POL global
+! Проверка: show xlate | show nat</pre>`},
+{id:43,t:"Назначение и принцип работы ACL. Типы ACL и их отличия.",tags:["ACL","wildcard","permit/deny"],a:`
+<p><b>ACL</b> — упорядоченный набор правил (permit/deny) с критериями проверки заголовков пакетов. Применение: фильтрация на интерфейсах, ограничение VTY (access-class), выборка адресов для NAT.</p>
+<p><b>Принцип:</b> проверка <span class="hl">сверху вниз до первого совпадения</span> — действие выполняется, остальные строки не проверяются. Если ничего не совпало — скрытое правило в конце: <span class="hl">неявный deny any</span>.</p>
+<p><b>Wildcard-маска</b> (обратная): 255.255.255.255 − обычная маска. <b>0</b> — «проверить бит», <b>1</b> — «игнорировать». /24 → 0.0.0.255; host &lt;IP&gt; = 0.0.0.0; any = 255.255.255.255.</p>
+<table class="wide"><tr><th>Критерий</th><th>Стандартный ACL</th><th>Расширенный ACL</th></tr>
+<tr><td>Номера</td><td>1–99, 1300–1999</td><td>100–199, 2000–2699</td></tr>
+<tr><td>Проверяет</td><td>Только IP источника</td><td>IP ист. и назн., протокол (IP/TCP/UDP/ICMP), порты (eq/gt/lt/range), флаг established</td></tr>
+<tr><td>Размещение</td><td>Ближе к <b>получателю</b> (не заблокировать нужный трафик)</td><td>Ближе к <b>источнику</b> (сразу отбросить нежелательный)</td></tr></table>`},
+{id:44,t:"Правила создания ACL. Этапы создания. Пример.",tags:["ACL","deny any","access-group"],a:`
+<h4>Шесть обязательных правил</h4>
+<ol>
+<li><b>Порядок</b>: обработка строго сверху вниз — частные правила выше общих!</li>
+<li><b>Первое совпадение</b>: действие выполняется немедленно, дальше не проверяется.</li>
+<li><b>Неявный запрет</b>: в конце скрытый deny any (если нужно — явно добавить permit ip any any).</li>
+<li><b>Лимит</b>: не более одного ACL на интерфейс + протокол + направление (in/out).</li>
+<li><b>Собственный трафик роутера</b> ACL не фильтруется.</li>
+<li><b>Обратная маска</b> (wildcard) для указания сетей.</li>
+</ol>
+<h4>Три этапа</h4>
+<ol><li>Создать список (нумерованный/именованный).</li><li>Составить правила permit/deny.</li><li>Применить к интерфейсу in/out (ip access-group) или к VTY (access-class).</li></ol>
+<pre>! Запретить ping из VLAN 10, остальной IP разрешить:
+R1(config)# ip access-list extended NO_PING_VLAN10   ! этап 1
+R1(config-ext-nacl)# deny icmp any any echo          ! этап 2
+R1(config-ext-nacl)# permit ip any any
+R1(config)# interface Fa0/0.10
+R1(config-subif)# ip access-group NO_PING_VLAN10 in  ! этап 3
+! Проверка: show access-lists</pre>`},
+{id:45,t:"Особенности настройки стандартных и расширенных ACL. Примеры конфигурации.",tags:["standard/extended","established","access-class"],a:`
+<h4>Отличительные особенности</h4>
+<ul>
+<li><b>Стандартный</b> (ip access-list standard / access-list 1..99): только действие + <b>адрес источника</b> (IP wildcard, host, any). Нельзя указать протокол, порт, получателя.</li>
+<li><b>Расширенный</b> (extended / 100..199): действие → <b>протокол</b> (ip/tcp/udp/icmp) → адрес источника (опц. порт) → адрес назначения (опц. порт: eq, lt, gt, neq, range). Для TCP — флаг <b>established</b> (только ответные пакеты установленных сессий с ACK/RST).</li>
+</ul>
+<pre>! 1. Стандартный: SSH на роутер только с АРМ админа:
+R1(config)# ip access-list standard VTY_ADMIN
+R1(config-std-nacl)# permit host 10.8.87.11
+R1(config-std-nacl)# deny any
+R1(config)# line vty 0 15
+R1(config-line)# access-class VTY_ADMIN in
+
+! 2. Расширенный: VLAN81 — DNS разрешить,
+!    в бухгалтерию запретить, остальное разрешить:
+R1(config)# ip access-list extended ACL_VLAN81
+R1(config-ext-nacl)# permit udp 10.8.81.0 0.0.0.255 host 10.8.91.11 eq domain
+R1(config-ext-nacl)# deny ip 10.8.81.0 0.0.0.255 10.8.86.0 0.0.0.255
+R1(config-ext-nacl)# permit ip any any
+R1(config)# interface Fa0/0.81
+R1(config-subif)# ip access-group ACL_VLAN81 in</pre>`},
+{id:46,t:"Назначение протокола STP. Механизм работы STP.",tags:["STP","802.1D","Root Bridge"],a:`
+<p><b>STP (IEEE 802.1D)</b> — автоматическое устранение <span class="hl">петель коммутации</span> в Ethernet с избыточными связями. Без STP широковещательные кадры (ARP) бесконечно циркулируют по кольцу → <b>широковещательный шторм</b>, нестабильность MAC-таблиц, отказ сети. STP сохраняет физические связи для резерва, но <b>логически блокирует</b> избыточные порты.</p>
+<h4>Механизм (алгоритм построения дерева)</h4>
+<ol>
+<li><b>Обмен BPDU и выбор Root Bridge</b>: коммутаторы обмениваются BPDU и выбирают корень с <span class="hl">наименьшим Bridge ID</span> (Приоритет + MAC). Все порты корня — Designated (передающие).</li>
+<li><b>Root Port (RP)</b>: каждый некорневой свитч выбирает <b>ровно один</b> порт с наименьшей суммарной стоимостью пути до корня. Стоимость: 10 Гбит/с = 2, 1 Гбит/с = 4, 100 Мбит/с = 19, 10 Мбит/с = 100.</li>
+<li><b>Designated (DP) и заблокированные</b>: на каждом сегменте — один DP (меньший Root Path Cost; при равенстве — меньший BID/Port ID соседа). Противоположный порт → <b>Blocking</b>: разрывает петлю, данные не шлёт, но слушает BPDU для включения при обрыве основного канала.</li>
+</ol>`},
+{id:47,t:"Типы и содержание BPDU. Рисунок и описание полей BPDU-кадра.",tags:["BPDU","TCN","таймеры"],a:`
+<p><b>BPDU</b> — служебные кадры STP, рассылаются каждые <b>2 секунды</b> на групповой MAC <span class="mono">01:80:C2:00:00:00</span> (802.3 + LLC/SNAP).</p>
+<h4>Два типа</h4>
+<ul>
+<li><b>Configuration BPDU (тип 0x00)</b>: регулярно от корневого коммутатора (ретранслируется остальными) — построение и поддержание дерева.</li>
+<li><b>TCN BPDU (Topology Change Notification, 0x80)</b>: в сторону корня при изменении топологии — перестройка дерева и ускоренная очистка MAC-таблиц.</li>
+</ul>
+<h4>Формат BPDU (35 байт)</h4>
+<table class="wide"><tr><td>Protocol ID (2 Б: 0)</td><td>Version (1 Б: 0)</td><td>BPDU Type (1 Б)</td><td>Flags (1 Б)</td></tr>
+<tr><td colspan="2">Root Identifier (8 Б: приоритет 2 + MAC 6)</td><td colspan="2">Root Path Cost (4 Б)</td></tr>
+<tr><td colspan="2">Bridge Identifier (8 Б)</td><td colspan="2">Port ID (2 Б)</td></tr>
+<tr><td>Message Age (2 Б)</td><td>Max Age (2 Б: 20 с)</td><td>Hello Time (2 Б: 2 с)</td><td>Forward Delay (2 Б: 15 с)</td></tr></table>
+<h4>Поля</h4>
+<ul>
+<li><b>Protocol ID</b> = 0, <b>Version</b> = 0 (STP), <b>Type</b> — CBPDU/TCN, <b>Flags</b> — биты изменения/подтверждения топологии.</li>
+<li><b>Root Identifier</b> — BID корня; <b>Root Path Cost</b> — накопленная стоимость до корня (у корня 0).</li>
+<li><b>Bridge Identifier</b> — BID отправителя; <b>Port ID</b> — приоритет + номер порта отправителя.</li>
+<li><b>Message Age</b> — возраст (растёт на каждом переходе); <b>Max Age 20 с</b> — порог устаревания; <b>Hello 2 с</b> — интервал рассылки; <b>Forward Delay 15 с</b> — длительность фаз Listening и Learning.</li>
+</ul>`},
+{id:48,t:"Определение корневого коммутатора в автоматическом режиме STP. Способы изменения. Рисунок с пояснением.",tags:["BID","priority 4096","root primary"],a:`
+<p><b>Автоматически:</b> каждый свитч при включении считает корнем себя и шлёт BPDU со своим <b>BID = Приоритет + MAC</b>. По умолчанию приоритет 32768 (в PVST+ + номер VLAN: для VLAN 1 = <b>32769</b>). Получив меньший BID — признаёт корнем его. При равных приоритетах корень — свитч с <span class="hl">наименьшим MAC</span> (часто самый старый!).</p>
+<p><b>Принудительно:</b> уменьшить приоритет центрального свитча ядра (кратно <span class="hl">4096</span>; меньше число — выше приоритет):</p>
+<pre>! Способ 1 — явный приоритет:
+SW1(config)# spanning-tree vlan 1,10,20 priority 4096
+! Способ 2 — автоматический расчёт:
+SW1(config)# spanning-tree vlan 10 root primary
+! резервный корень: root secondary</pre>
+<h4>Пример: кольцо из 3 свитчей, линки 100 Мбит/с (cost 19)</h4>
+<div class="fig">      [SW1: Prio 4096, MAC 0001…  (ROOT)]
+         / (DP,FWD)            \\ (DP,FWD)
+        /                        \\
+  (RP,FWD)                      (RP,FWD)
+[SW2: 32769, MAC 0002…] --- [SW3: 32769, MAC 0003…]
+                (DP,FWD)     (Altn,BLK)</div>
+<p><b>Пояснение:</b> у SW1 приоритет 4096 &lt; 32769 → <b>SW1 — Root</b> (все порты DP/FWD). Прямые порты SW2 и SW3 к SW1 имеют cost 19 → <b>Root Port (FWD)</b>. На линке SW2–SW3 стоимость до корня равна (19) → сравниваются BID: MAC SW2 меньше (0002 &lt; 0003) → порт SW2 = <b>Designated (FWD)</b>, порт SW3 = <b>Alternate (Blocking)</b> — петля безопасно разорвана.</p>`},
+{id:49,t:"Состояния и роли портов коммутатора. Балансировка нагрузки: принципы и настройка. Рисунок.",tags:["роли портов","PVST+","EtherChannel"],a:`
+<h4>Роли портов STP/RSTP</h4>
+<ul>
+<li><b>Root Port</b> — единственный порт некорневого свитча с кратчайшим путём к корню.</li>
+<li><b>Designated</b> — единственный передающий порт на сегменте (у корня все порты DP).</li>
+<li><b>Alternate/Non-Designated</b> — заблокированный (слушает BPDU; в RSTP — готовый резерв к корню). <b>Backup</b> (RSTP) — резерв на общем сегменте (хаб).</li>
+</ul>
+<h4>5 состояний классического STP (802.1D)</h4>
+<p>Disabled (выкл.) → Blocking (только BPDU, ~20 с) → Listening (15 с) → Learning (15 с, изучение MAC) → Forwarding. На портах к ПК: <span class="mono">spanning-tree portfast</span> (+ bpduguard) — пропуск 30 с ожидания.</p>
+<h4>Балансировка нагрузки — 2 способа</h4>
+<ol>
+<li><b>По VLAN (PVST+)</b>: SW1 — корень для чётных VLAN (10, 20), SW2 — для нечётных (11, 21). Разные VLAN используют разные линки.</li>
+<li><b>Агрегация (EtherChannel: LACP/PAgP)</b>: до 8 активных физических линков в один логический <b>Port-channel</b>; балансировка <span class="mono">port-channel load-balance src-dst-ip / src-dst-mac</span>. Все порты группы: одинаковые скорость, дуплекс, режим trunk/access, native и allowed vlan; число кабелей кратно 2; настройки — на interface Port-channel N.</li>
+</ol>
+<div class="fig">[SW1] ==(Fa0/23-24 в Po1, LACP active/passive)== [SW2]
+STP видит Po1 как ОДИН логический линк
+с суммарной скоростью -&gt; блокировки нет!</div>`},
+{id:50,t:"Отличия STP, PVST, PVST+, RSTP. Сравнение LACP и PAgP.",tags:["RSTP","rapid-pvst","LACP/PAgP"],a:`
+<table class="wide"><tr><th>Протокол</th><th>Стандарт</th><th>Деревьев</th><th>Сходимость</th><th>Отличия</th></tr>
+<tr><td>STP</td><td>IEEE 802.1D</td><td>1 на сеть</td><td>30–50 с</td><td>Не учитывает VLAN; медленные Blocking/Listening/Learning</td></tr>
+<tr><td>PVST</td><td>Cisco (ISL)</td><td>1 на VLAN</td><td>30–50 с</td><td>Дерево на VLAN (балансировка), только ISL</td></tr>
+<tr><td>PVST+</td><td>Cisco (802.1Q)</td><td>1 на VLAN</td><td>30–50 с</td><td>Открытый 802.1Q; к приоритету добавлен SysID Ext (= VLAN ID)</td></tr>
+<tr><td>RSTP</td><td>IEEE 802.1w</td><td>1 (или по VLAN в rapid-pvst)</td><td>1–2 с</td><td>Быстрое переключение на Alternate/Backup; 3 состояния: Discarding, Learning, Forwarding</td></tr></table>
+<h4>Сравнение LACP и PAgP (EtherChannel)</h4>
+<table class="wide"><tr><th>Параметр</th><th>LACP</th><th>PAgP</th></tr>
+<tr><td>Стандарт</td><td>Открытый IEEE 802.3ad (разные вендоры)</td><td>Проприетарный Cisco</td></tr>
+<tr><td>Макс. портов</td><td>16 в группе (8 активных + 8 standby)</td><td>8 активных</td></tr>
+<tr><td>Режимы</td><td>active (инициатор), passive (ждёт), on (без согласования)</td><td>desirable (инициатор), auto (ждёт), on</td></tr>
+<tr><td>Рабочие пары</td><td>active+active, active+passive, on+on (passive+passive НЕ работает)</td><td>desirable+desirable, desirable+auto, on+on (auto+auto НЕ работает)</td></tr></table>`}
+];
+
+/* MCQ: один вопрос на каждый экзаменационный. c — индекс верного ответа */
+const MCQ=[
+{q:1,s:"Какая топология является основной в современных ЛВС?",o:["Шина","Звезда","Кольцо","Полносвязная ячеистая"],c:1,e:"Звезда: каждый узел отдельным кабелем к коммутатору; отказ кабеля отключает только один узел."},
+{q:2,s:"Какая категория витой пары обеспечивает 10 Гбит/с на полные 100 м?",o:["Cat 5e","Cat 6","Cat 6a","Cat 3"],c:2,e:"Cat 6a (500 МГц) — 10GBASE-T на 100 м. Cat 6 тянет 10 Гбит/с только до 55 м."},
+{q:3,s:"Сколько бит занимает MAC-адрес?",o:["32 бита","48 бит","64 бита","128 бит"],c:1,e:"MAC — 48 бит (6 байт): 3 байта OUI производителя + 3 байта серийного номера NIC."},
+{q:4,s:"Какая команда Windows запросит новый IP-адрес у DHCP-сервера?",o:["ipconfig /all","ipconfig /release","ipconfig /renew","netstat -r"],c:2,e:"/renew — запрос нового адреса; /release — освободить текущий; /all — полный вывод параметров."},
+{q:5,s:"При кроссовом обжиме один конец кабеля выполняется по T568A. По какой схеме — второй?",o:["Тоже T568A","T568B","По любой, главное одинаково","По T568C"],c:1,e:"Кросс: 568A + 568B — меняются местами пары Tx/Rx (контакты 1–2 и 3–6). Для однотипных устройств без Auto-MDIX."},
+{q:6,s:"Как называется единица данных (PDU) транспортного уровня?",o:["Кадр","Пакет","Сегмент","Бит"],c:2,e:"L4 — сегмент (TCP) / дейтаграмма (UDP); L3 — пакет; L2 — кадр; L1 — биты."},
+{q:7,s:"В кадре Ethernet II значение поля Type/Length ≥ 0x0600 (1536) означает…",o:["Длину поля данных","Тип протокола верхнего уровня","Номер VLAN","Контрольную сумму"],c:1,e:"Ethernet II: ≥0x0600 — тип L3-протокола (0x0800 IPv4, 0x0806 ARP). В 802.3 ≤1500 — длина данных, тип — в LLC."},
+{q:8,s:"Какой тип ICMP-сообщения соответствует Echo Request (запрос ping)?",o:["0","3","8","11"],c:2,e:"Тип 8 — Echo Request, тип 0 — Echo Reply, 3 — Destination Unreachable, 11 — Time Exceeded."},
+{q:9,s:"На какой MAC-адрес отправляется ARP-запрос?",o:["MAC шлюза","00:00:00:00:00:00","FF:FF:FF:FF:FF:FF","MAC целевого узла"],c:2,e:"ARP-запрос — широковещательный (FF:FF:FF:FF:FF:FF); отвечает только целевой узел одноадресно. Нули — в поле MAC получателя внутри запроса."},
+{q:10,s:"Какой порт использует SMTP для отправки почты?",o:["TCP 110","TCP 25","UDP 53","TCP 143"],c:1,e:"SMTP — TCP 25; POP3 — 110; IMAP — 143; DNS — 53."},
+{q:11,s:"Какой адрес коммутатор заносит в CAM-таблицу при изучении кадра?",o:["MAC-адрес назначения","MAC-адрес источника","IP-адрес отправителя","MAC шлюза"],c:1,e:"Learning: связка MAC источника ↔ порт ↔ VLAN (таймер старения ~300 с). По MAC назначения — поиск для пересылки."},
+{q:12,s:"Что делает маршрутизатор с полем TTL при пересылке пакета?",o:["Оставляет без изменений","Увеличивает на 1","Уменьшает на 1","Обнуляет"],c:2,e:"TTL −1 на каждом роутере + пересчёт контрольной суммы заголовка. При TTL=0 — отброс и ICMP Time Exceeded."},
+{q:13,s:"Где хранится startup-config на устройствах Cisco?",o:["RAM","NVRAM","Flash","ROM"],c:1,e:"startup-config — NVRAM (энергонезависимая); running-config — RAM; образ IOS — Flash."},
+{q:14,s:"Какой порт и транспорт использует SSH?",o:["UDP 22","TCP 23","TCP 22","TCP 443"],c:2,e:"SSH — TCP 22 (шифрует всё); Telnet — TCP 23 (открытый текст)."},
+{q:15,s:"Какое административное расстояние (AD) у статического маршрута?",o:["0","1","90","110"],c:1,e:"Static AD=1; Connected/Local=0; EIGRP=90; OSPF=110; RIP=120."},
+{q:16,s:"Что меняется в пакете при прохождении через маршрутизатор?",o:["IP-адреса источника и назначения","Только MAC-адреса в новом L2-кадре","Номер порта TCP","Версия IP"],c:1,e:"IP-адреса не меняются (без NAT); роутер снимает старый кадр и создаёт новый: свой MAC + MAC next-hop. TTL уменьшается."},
+{q:17,s:"Максимальная длина постоянного кабеля горизонтальной подсистемы СКС?",o:["100 м","90 м","55 м","30 м"],c:1,e:"90 м постоянного кабеля + до 10 м патч-кордов = канал не более 100 м."},
+{q:18,s:"Минимальный радиус изгиба для кабеля UTP (в готовой укладке)?",o:["4 диаметра кабеля","8 диаметров","25 мм всегда","10 диаметров"],c:0,e:"UTP ≥ 4 диаметров (8 при монтаже); FTP/SFTP ≥ 8 (10 при монтаже). Натяжение ≤ 110 Н."},
+{q:19,s:"Чему равна одна монтажная единица 1U?",o:["40,00 мм","44,45 мм","48,26 мм","19 мм"],c:1,e:"1U = 44,45 мм. Ширина монтажного профиля — 19 дюймов."},
+{q:20,s:"К какому типу контактов расшивается кабель на патч-панели?",o:["RJ-11","IDC","BNC","SC"],c:1,e:"IDC (Insulation Displacement Contact): контакт прорезает изоляцию жилы; забивка кросс-ножом 110 или Krone."},
+{q:21,s:"Какой уровень привилегий даёт полные права администратора в Cisco IOS?",o:["0","1","10","15"],c:3,e:"Level 15 — полные права (#); 1 — пользовательский (>); 0 — минимум; 2–14 — настраиваемые."},
+{q:22,s:"Статический NAT — это сопоставление…",o:["Многих внутренних адресов одному внешнему через порты","Одного внутреннего IP одному внешнему (1-в-1)","N внутренних адресов пулу из M внешних","Только MAC-адресов"],c:1,e:"Static NAT 1-в-1 — для публикации серверов по постоянному адресу. Динамический NAT — N-в-M из пула."},
+{q:23,s:"Какое ключевое слово включает динамический PAT (overload) на Cisco IOS?",o:["static","pool","overload","pat enable"],c:2,e:"ip nat inside source list 10 interface Fa0/1 overload — тысячи хостов через один публичный IP с подменой портов."},
+{q:24,s:"Какие три непересекающихся канала используются в диапазоне 2,4 ГГц?",o:["1, 5, 9","1, 6, 11","2, 6, 10","36, 40, 44"],c:1,e:"2,4 ГГц: каналы 1, 6, 11. Диапазон перегружен помехами, но лучше проходит стены, чем 5 ГГц."},
+{q:25,s:"Какое перекрытие зон соседних точек доступа нужно для бесшовного роуминга?",o:["5%","15–20%","50%","Перекрытие не нужно"],c:1,e:"15–20% перекрытия покрытия + непересекающиеся каналы соседних AP."},
+{q:26,s:"Какой открытый стандарт описывает тегирование кадров VLAN?",o:["IEEE 802.1D","IEEE 802.1Q","ISL","IEEE 802.3ad"],c:1,e:"802.1Q — открытый стандарт (4-байтовый тег). ISL — устаревший проприетарный Cisco."},
+{q:27,s:"Какой размер тега 802.1Q, вставляемого в Ethernet-кадр?",o:["2 байта","4 байта","8 байт","12 бит"],c:1,e:"4 байта: TPID 0x8100 (2 Б) + TCI (2 Б: PCP 3б, DEI 1б, VID 12б). Макс. кадр с тегом — 1522 Б."},
+{q:28,s:"Порт в режиме dynamic auto соединён с портом dynamic auto. Какой режим установится?",o:["Trunk","Access","Limited connectivity","Ошибка DTP"],c:1,e:"auto+auto = Access (оба ждут). auto+desirable = Trunk. Защита от VLAN Hopping — switchport nonegotiate."},
+{q:29,s:"Чей список VLAN примет коммутатор при обновлении по VTP?",o:["С наименьшим номером ревизии","С наибольшим номером ревизии","Всегда сервера с большим MAC","Первый полученный"],c:1,e:"Принимается база с наибольшим Configuration Revision Number — отсюда DoS-атака поддельным свитчем. Защита: transparent / VTPv3 + пароль."},
+{q:30,s:"Какие порты использует DNS?",o:["Только TCP 53","UDP/TCP 53","UDP 67/68","TCP 80"],c:1,e:"UDP 53 — обычные запросы; TCP 53 — передача зон и ответы > 512 байт."},
+{q:31,s:"Код ответа HTTP 404 означает…",o:["Внутренняя ошибка сервера","Ресурс не найден (ошибка клиента)","Успешный запрос","Перенаправление"],c:1,e:"4xx — ошибки клиента: 404 Not Found, 403 Forbidden, 401 Unauthorized. 5xx — ошибки сервера."},
+{q:32,s:"Какой порт и транспорт использует NTP?",o:["TCP 123","UDP 123","UDP 161","TCP 514"],c:1,e:"NTP — UDP 123, иерархия Stratum 0–15, защита MD5-аутентификацией по доверенным ключам."},
+{q:33,s:"Какова правильная последовательность обмена DHCP?",o:["Offer → Discover → ACK → Request","Discover → Offer → Request → ACK","Request → Offer → Discover → ACK","Discover → Request → Offer → ACK"],c:1,e:"DORA: Discover (broadcast поиск) → Offer (предложение) → Request (выбор) → ACK (закрепление IP за MAC)."},
+{q:34,s:"Каков размер заголовка UDP?",o:["20 байт","8 байт","12 байт","60 байт"],c:1,e:"UDP — всегда 8 Б (порты, длина, checksum). TCP — минимум 20 Б."},
+{q:35,s:"Какой порт использует сигнализация SIP (без TLS)?",o:["UDP/TCP 5060","TCP 2000","UDP 5004","TCP 1720"],c:0,e:"SIP — 5060 (UDP/TCP), TLS — 5061. Сам голос идёт по RTP отдельно от сигнализации."},
+{q:36,s:"По какому транспорту и порту работает SCCP (Skinny)?",o:["UDP 5060","TCP 2000","TCP 2001","UDP 69"],c:1,e:"SCCP — проприетарный бинарный протокол Cisco поверх TCP 2000; телефон — «тонкий клиент» при АТС CME/CUCM."},
+{q:37,s:"Какая опция DHCP сообщает IP-телефонам адрес TFTP-сервера (CME)?",o:["option 66 только","option 150","option 43","option 82"],c:1,e:"option 150 ip <IP_CME> — адрес TFTP, откуда телефон скачивает XML-конфигурацию."},
+{q:38,s:"Максимальная мощность на порту PSE по стандарту 802.3at (PoE+)?",o:["15,4 Вт","30 Вт","60 Вт","90 Вт"],c:1,e:"802.3at: 30 Вт на порту (25,5 Вт у PD). 802.3af — 15,4 Вт; 802.3bt — 60/90 Вт по всем 4 парам."},
+{q:39,s:"Что отличает Stateful Inspection Firewall от пакетного фильтра?",o:["Анализ содержимого данных L7","Отслеживание состояний сессий в таблице соединений","Фильтрация только по MAC","Работа только на L2"],c:1,e:"Stateful запоминает исходящие соединения (SYN/ACK/FIN, порядковые номера) и пропускает обратно только легитимные ответы. Пример — Cisco ASA."},
+{q:40,s:"Сколько минимум интерфейсов нужно МЭ для организации DMZ по трёхзонной схеме?",o:["2","3","4","1"],c:1,e:"Три: outside (sec 0), dmz (sec 50), inside (sec 100). Самый безопасный вариант — два МЭ и DMZ между ними."},
+{q:41,s:"Какой security-level по умолчанию присваивается внутренней зоне inside на Cisco ASA?",o:["0","50","100","75"],c:2,e:"inside = 100, dmz = 50, outside = 0. Трафик по умолчанию разрешён от большего уровня к меньшему."},
+{q:42,s:"Какая команда включает stateful-инспекцию ICMP на Cisco ASA?",o:["ip inspect icmp","inspect icmp (в policy-map)","permit icmp any any","fixup icmp"],c:1,e:"MPF: class-map → policy-map → class → inspect icmp → service-policy … global. Без инспекции ответы ICMP обратно не пропускаются."},
+{q:43,s:"Что проверяет стандартный ACL?",o:["IP источника и назначения","Только IP-адрес источника","Протокол и порты","MAC-адреса"],c:1,e:"Стандартный (1–99, 1300–1999) — только IP источника; размещается ближе к получателю. Расширенный — IP обоих, протокол, порты."},
+{q:44,s:"Что находится в конце каждого списка ACL?",o:["Явный permit ip any any","Неявный deny any","Команда reload","Правило established"],c:1,e:"Неявный deny any: не совпало ни с чем — запретить. Если нужно разрешить остальное — явно добавить permit ip any any."},
+{q:45,s:"Где рекомендуется размещать расширенный ACL?",o:["Как можно ближе к источнику","Как можно ближе к получателю","Только на VTY","На любом интерфейсе без разницы"],c:0,e:"Расширенный — ближе к источнику (сразу отбросить нежелательный трафик); стандартный — ближе к получателю."},
+{q:46,s:"Что устраняет протокол STP?",o:["Коллизии в разделяемой среде","Петли коммутации и широковещательные штормы","Нехватку IP-адресов","Маршрутные петли L3"],c:1,e:"STP логически блокирует избыточные порты, сохраняя физический резерв; без него broadcast-кадры бесконечно циркулируют по кольцу."},
+{q:47,s:"С каким интервалом рассылаются Hello BPDU и каков Max Age?",o:["Hello 2 с, Max Age 20 с","Hello 15 с, Max Age 30 с","Hello 1 с, Max Age 10 с","Hello 5 с, Max Age 15 с"],c:0,e:"Hello 2 с; Max Age 20 с; Forward Delay 15 с (каждая из фаз Listening и Learning)."},
+{q:48,s:"Как принудительно сделать коммутатор корневым в STP?",o:["Увелишить его MAC-адрес","Задать меньший приоритет, кратный 4096","Включить portfast","Отключить BPDU"],c:1,e:"spanning-tree vlan N priority 4096 (или root primary). Меньший BID = приоритет + MAC побеждает; по умолчанию 32768(+VLAN)."},
+{q:49,s:"Сколько состояний портов в классическом STP (802.1D)?",o:["3","4","5","6"],c:2,e:"5: Disabled, Blocking, Listening, Learning, Forwarding. В RSTP — 3: Discarding, Learning, Forwarding."},
+{q:50,s:"Какая пара режимов LACP НЕ образует EtherChannel?",o:["active + active","active + passive","passive + passive","on + on"],c:2,e:"passive только ждёт инициатора — passive+passive не работает. У PAgP аналогично auto+auto. LACP — открытый 802.3ad, до 16 портов (8+8 standby)."}
+];
+
+const PORTS=[["HTTP","80"],["HTTPS","443"],["DNS","53"],["DHCP","67/68"],["FTP","21/20"],["TFTP","69"],["SMTP","25"],["POP3","110"],["IMAP","143"],["SSH","22"],["Telnet","23"],["NTP","123"],["SIP","5060"],["SCCP","2000"]];
+
+/* ============================ INIT DATA ============================ */
+QS.forEach(q=>{
+  q.lab=QLAB[q.id];
+  q.html=q.a.replace(/<table/g,'<div class="tw"><table').replace(/<\/table>/g,'</table></div>');
+  q.plain=(q.t+" "+q.tags.join(" ")+" "+q.a.replace(/<[^>]+>/g," ")).toLowerCase().replace(/\s+/g," ");
+});
+const byId=id=>QS.find(q=>q.id===id);
+const labOf=n=>LABS[n-1];
+
+/* ============================ STATE ============================ */
+const DEF={learned:[],fav:[],attempts:[],best:0,cardKnown:0,cardAgain:0,muted:false,tab:"list",
+  f:{q:"",lab:0,status:"all",sort:"num"},deck:{status:"all",lab:0},qz:{count:10,labs:[]}};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("opls50")||"{}"));
+  S.f=Object.assign({},DEF.f,S.f);S.deck=Object.assign({},DEF.deck,S.deck);S.qz=Object.assign({},DEF.qz,S.qz);
+}catch(e){S=JSON.parse(JSON.stringify(DEF));}
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem("opls50",JSON.stringify(S));}catch(e){}},200);}
+const isL=id=>S.learned.includes(id), isF=id=>S.fav.includes(id);
+
+/* ============================ AUDIO ============================ */
+let AC=null;
+function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+document.addEventListener("pointerdown",()=>{initAudio();if(AC&&AC.state==="suspended")AC.resume();},{passive:true});
+function tone(f,d,type,g,when){if(!AC||S.muted)return;try{
+  const t=AC.currentTime+(when||0),o=AC.createOscillator(),v=AC.createGain();
+  o.type=type||"sine";o.frequency.value=f;
+  v.gain.setValueAtTime(0.0001,t);v.gain.exponentialRampToValueAtTime(g||.06,t+.012);
+  v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const SND={
+  tap:()=>tone(660,.07,"sine",.04),
+  flip:()=>{tone(420,.09,"triangle",.05);tone(640,.12,"triangle",.045,.05);},
+  ok:()=>{tone(523,.12,"sine",.06);tone(659,.12,"sine",.06,.08);tone(784,.2,"sine",.06,.16);},
+  bad:()=>{tone(196,.22,"sawtooth",.045);tone(147,.28,"sawtooth",.04,.09);},
+  done:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.3,"sine",.06,i*.11));},
+  learn:()=>{tone(880,.1,"sine",.05);tone(1175,.16,"sine",.05,.07);}
+};
+function play(n){if(SND[n])SND[n]();}
+
+/* ============================ HELPERS ============================ */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function ringSVG(pct,size){
+  const r=(size-10)/2,c=2*Math.PI*r,off=c*(1-pct/100);
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+  <circle class="tr" cx="${size/2}" cy="${size/2}" r="${r}"/>
+  <circle class="pr" cx="${size/2}" cy="${size/2}" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c}" transform="rotate(-90 ${size/2} ${size/2})" data-off="${off}"/></svg>`;
+}
+function animRings(root){requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  (root||document).querySelectorAll(".ring .pr").forEach(p=>p.style.strokeDashoffset=p.dataset.off);}));}
+function pctLearned(){return Math.round(S.learned.length/QS.length*100);}
+function toast(msg,undoFn){
+  const t=$("#toast");$("#toast-msg").textContent=msg;
+  const u=$("#toast-undo");u.style.display=undoFn?"":"none";t._undo=undoFn||null;
+  t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),undoFn?8000:3200);
+}
+let modalOk=null;
+function showModal(title,text,okLabel,fn){$("#modal-title").textContent=title;$("#modal-text").textContent=text;
+  $("#modal-ok").textContent=okLabel;modalOk=fn;$("#modal").classList.add("open");}
+function closeModal(){$("#modal").classList.remove("open");modalOk=null;}
+
+/* ============================ HEADER / HERO ============================ */
+const SND_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
+const SND_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function renderSound(){const b=$("#snd-btn");b.innerHTML=S.muted?SND_OFF:SND_ON;b.classList.toggle("on",!S.muted);}
+function renderHead(){$("#head-pct").textContent=pctLearned()+"%";}
+function renderHero(){
+  const p=pctLearned();
+  $("#hero-ring").innerHTML=ringSVG(p,92)+`<div class="rc"><div><b>${p}%</b><span>готов</span></div></div>`;
+  const m=p===0?"Начни с карточек — это быстрее всего":p<30?"Хороший старт, продолжай!":p<60?"Уже больше трети — держи темп":p<90?"Финишная прямая, осталось немного":"Почти готово! Прогони тест на 50";
+  $("#hero-sub").textContent=`Изучено ${S.learned.length} из ${QS.length} · ${m}`;
+  animRings($("#hero-ring"));
+}
+
+/* ============================ LIST TAB ============================ */
+function chipHTML(act,label,hue,dot){
+  const st=act?`background:${hue}22;border-color:${hue}77;color:${hue}`:"";
+  return `<button class="chip${act?" act":""}" style="${st}" data-hue="${hue}">${dot?`<span class="cd" style="background:${hue}"></span>`:""}${label}</button>`;
+}
+function renderChips(){
+  let h=`<button class="chip${S.f.lab===0?" act":""}" data-action="chip-lab" data-lab="0" style="${S.f.lab===0?"background:#38e1ff22;border-color:#38e1ff77;color:#38e1ff":""}">Все ЛР</button>`;
+  LABS.forEach(l=>{h+=`<button class="chip${S.f.lab===l.n?" act":""}" data-action="chip-lab" data-lab="${l.n}" title="${l.name}" style="${S.f.lab===l.n?`background:${l.h}22;border-color:${l.h}77;color:${l.h}`:""}"><span class="cd" style="background:${l.h}"></span>ЛР${l.n}</button>`;});
+  $("#lab-chips").innerHTML=h;
+  const st=[["all","Все","#93a0bd"],["new","Не изучено","#ff9a3c"],["done","Изучено","#3ee08a"],["fav","★ Избранное","#ffc247"]];
+  $("#status-chips").innerHTML=st.map(([k,lb,h])=>`<button class="chip${S.f.status===k?" act":""}" data-action="chip-status" data-st="${k}" style="${S.f.status===k?`background:${h}22;border-color:${h}77;color:${h}`:""}">${lb}</button>`).join("");
+}
+function filtered(){
+  let arr=QS.slice();
+  if(S.f.lab)arr=arr.filter(q=>q.lab===S.f.lab);
+  if(S.f.status==="new")arr=arr.filter(q=>!isL(q.id));
+  if(S.f.status==="done")arr=arr.filter(q=>isL(q.id));
+  if(S.f.status==="fav")arr=arr.filter(q=>isF(q.id));
+  const s=S.f.q.trim().toLowerCase();
+  if(s)arr=arr.filter(q=>q.plain.includes(s));
+  if(S.f.sort==="numdesc")arr.sort((a,b)=>b.id-a.id);
+  else if(S.f.sort==="new")arr.sort((a,b)=>(isL(a.id)-isL(b.id))||(a.id-b.id));
+  else arr.sort((a,b)=>a.id-b.id);
+  return arr;
+}
+function renderList(){
+  const arr=filtered();
+  $("#count-line").textContent=`Найдено: ${arr.length} · изучено всего: ${S.learned.length}/50`;
+  $("#search-wrap").classList.toggle("has",!!S.f.q);
+  if(!arr.length){
+    $("#qlist").innerHTML=`<div class="card empty"><div class="em-ic">🔍</div><p>Ничего не нашлось. Попробуй другой запрос или сбрось фильтры.</p><button class="btn" data-action="clear-filters">Сбросить фильтры</button></div>`;return;
+  }
+  $("#qlist").innerHTML=arr.map((q,i)=>{
+    const l=labOf(q.lab),done=isL(q.id),fav=isF(q.id);
+    return `<div class="qi" data-action="open" data-id="${q.id}" style="animation-delay:${Math.min(i*28,340)}ms">
+      <div class="qi-num" style="background:${l.h}1c;color:${l.h};border:1px solid ${l.h}44">${q.id}</div>
+      <div class="qi-body">
+        <div class="qi-title">${esc(q.t)}</div>
+        <div class="qi-meta">
+          <span class="tag lab" style="color:${l.h};border-color:${l.h}55;background:${l.h}14">ЛР${l.n} · ${l.name}</span>
+          <span class="tag t">${esc(q.tags[0])}</span>
+        </div>
+      </div>
+      <div class="qi-acts">
+        <button class="mini-act star${fav?" on":""}" data-action="fav" data-id="${q.id}" aria-label="Избранное"><svg viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg></button>
+        <button class="mini-act check${done?" on":""}" data-action="learn" data-id="${q.id}" aria-label="Изучено"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      </div>
+    </div>`;}).join("");
+}
+function setLearned(id,on,silent){
+  const i=S.learned.indexOf(id);
+  if(on&&i<0)S.learned.push(id);
+  if(!on&&i>=0)S.learned.splice(i,1);
+  save();renderHead();
+  if($("#tab-list").classList.contains("active")){renderHero();
+    const b=document.querySelector(`.mini-act.check[data-id="${id}"]`);
+    if(b){b.classList.toggle("on",on);}
+    if(S.f.status!=="all")renderList();
+  }
+  if(sheetId===id)renderSheetFoot();
+  if(!silent)play(on?"learn":"tap");
+}
+function toggleFav(id){
+  const i=S.fav.indexOf(id);
+  if(i>=0)S.fav.splice(i,1);else S.fav.push(id);
+  save();play("tap");
+  const b=document.querySelector(`.mini-act.star[data-id="${id}"]`);
+  if(b){b.classList.toggle("on",isF(id));b.querySelector("svg").setAttribute("fill",isF(id)?"currentColor":"none");}
+  if(sheetId===id)$("#sh-star").classList.toggle("on",isF(id));
+  if(S.f.status==="fav")renderList();
+}
+
+/* ============================ SHEET ============================ */
+let sheetId=null;
+function openSheet(id){
+  sheetId=id;const q=byId(id),l=labOf(q.lab);
+  $("#sh-meta").textContent=`Вопрос ${q.id}/50`;
+  $("#sh-star").classList.toggle("on",isF(id));
+  $("#sh-in").innerHTML=`
+    <span class="tag lab" style="color:${l.h};border-color:${l.h}55;background:${l.h}14">ЛР${l.n} · ${l.name}</span>
+    <h2>${esc(q.t)}</h2>
+    <div class="sh-tags">${q.tags.map(t=>`<span class="tag t">${esc(t)}</span>`).join("")}</div>
+    <div class="ans">${q.html}</div>`;
+  renderSheetFoot();
+  $("#sheet").classList.add("open");$("#sheet").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  $("#sheet .sh-scroll").scrollTop=0;
+  play("tap");
+}
+function renderSheetFoot(){
+  const done=isL(sheetId);
+  const b=$("#sh-learn");
+  b.classList.toggle("done",done);
+  b.innerHTML=done?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Изучено':'Отметить изученным';
+  $("#sh-prev").disabled=sheetId<=1;$("#sh-next").disabled=sheetId>=50;
+}
+function closeSheet(){$("#sheet").classList.remove("open");$("#sheet").setAttribute("aria-hidden","true");document.body.style.overflow="";sheetId=null;
+  if($("#tab-stats").classList.contains("active"))renderStats();}
+function sheetNav(d){const n=sheetId+d;if(n>=1&&n<=50){openSheet(n);}}
+
+/* ============================ TABS ============================ */
+const scrollPos={};
+function switchTab(name){
+  if(S.tab===name&&document.querySelector(".tab.active"))return void 0;
+  scrollPos[S.tab]=window.scrollY;
+  S.tab=name;save();
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  $("#tab-"+name).classList.add("active");
+  document.querySelectorAll(".dock-b").forEach(b=>b.classList.toggle("act",b.dataset.tab===name));
+  if(name==="list"){renderHero();renderList();}
+  if(name==="cards")renderCardsHome();
+  if(name==="quiz"){if(!quiz)renderQuizCfg();}
+  if(name==="stats")renderStats();
+  window.scrollTo({top:scrollPos[name]||0,behavior:"instant"in window?"instant":"auto"});
+  play("tap");
+}
+
+/* ============================ FLASHCARDS ============================ */
+let deck=null;
+function deckIds(){
+  let arr=QS.slice();
+  if(S.deck.lab)arr=arr.filter(q=>q.lab===S.deck.lab);
+  if(S.deck.status==="new")arr=arr.filter(q=>!isL(q.id));
+  if(S.deck.status==="fav")arr=arr.filter(q=>isF(q.id));
+  return arr.map(q=>q.id);
+}
+function renderCardsHome(){
+  deck=null;
+  const ids=deckIds();
+  const st=[["all","Все 50","#38e1ff"],["new","Неизученные","#ff9a3c"],["fav","★ Избранные","#ffc247"]];
+  let labOpts=`<option value="0">Все ЛР</option>`+LABS.map(l=>`<option value="${l.n}"${S.deck.lab===l.n?" selected":""}>ЛР${l.n} · ${l.name}</option>`).join("");
+  $("#cards-body").innerHTML=`
+  <div class="card">
+    <div class="deck-tools">
+      <div class="deck-row"><div class="chips">${st.map(([k,lb,h])=>`<button class="chip${S.deck.status===k?" act":""}" data-action="deck-st" data-st="${k}" style="${S.deck.status===k?`background:${h}22;border-color:${h}77;color:${h}`:""}">${lb}</button>`).join("")}</div></div>
+      <div class="deck-row"><select class="sortsel" id="deck-lab" style="flex:1">${labOpts}</select></div>
+    </div>
+    ${ids.length?`
+    <p style="font-size:13.5px;color:var(--mut);margin-bottom:14px">Вспоминай ответ, переворачивай карточку и оценивай себя честно. Свайп <b style="color:var(--green)">вправо — знаю</b>, <b style="color:var(--red)">влево — повторить</b>.</p>
+    <button class="btn pri wide" data-action="cards-start">Начать колоду · ${ids.length} карт.</button>`
+    :`<div class="empty"><div class="em-ic">${S.deck.status==="fav"?"⭐":"🎉"}</div><p>${S.deck.status==="fav"?"В избранном пусто. Отмечай вопросы звёздочкой в списке.":S.deck.status==="new"?"Все вопросы этой выборки уже изучены!":"Колода пуста."}</p><button class="btn" data-action="deck-reset">Показать все 50</button></div>`}
+  </div>
+  <div class="sec-title">Как это работает</div>
+  <div class="card" style="font-size:13.5px;color:var(--mut)">
+    <p>1 · Прочитай вопрос и попытайся ответить вслух или про себя.</p>
+    <p style="margin-top:6px">2 · Нажми на карточку — увидишь полный ответ экзамена.</p>
+    <p style="margin-top:6px">3 · «Знаю» дополнительно отмечает вопрос изученным в общем прогрессе.</p>
+  </div>`;
+  $("#deck-lab").addEventListener("change",e=>{S.deck.lab=+e.target.value;save();renderCardsHome();});
+}
+function startCards(ids){
+  if(!ids||!ids.length)return;
+  deck={ids:shuffle(ids),i:0,known:[],again:[],flipped:false,total:ids.length};
+  renderCard();play("flip");
+}
+function renderCard(){
+  if(!deck)return;
+  if(deck.i>=deck.ids.length)return finishCards();
+  const q=byId(deck.ids[deck.i]),l=labOf(q.lab);
+  deck.flipped=false;
+  $("#cards-body").innerHTML=`
+  <div class="fc-count"><span>Карта <span class="mono">${deck.i+1}/${deck.total}</span></span><span><span class="k">✓ ${deck.known.length}</span> · <span class="a">↺ ${deck.again.length}</span></span></div>
+  <div class="fc-bar"><i style="width:${deck.i/deck.total*100}%"></i></div>
+  <div class="fc-stage">
+    <div class="fc-card" id="fc">
+      <div class="fc-stamp know" id="st-k">ЗНАЮ</div>
+      <div class="fc-stamp again" id="st-a">ПОВТОРИТЬ</div>
+      <div class="fc-face fc-front">
+        <span class="fq-n" style="color:${l.h};border-color:${l.h}66;background:${l.h}14">Вопрос ${q.id} · ЛР${l.n}</span>
+        <h3>${esc(q.t)}</h3>
+        <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>нажми, чтобы перевернуть</span>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-back-head"><span>Ответ · вопрос ${q.id}</span><span style="color:${l.h}">ЛР${l.n}</span></div>
+        <div class="fc-back-scroll"><div class="ans">${q.html}</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-ctrl">
+    <button class="btn ghost" style="flex:none;width:46px;padding:10px 0" data-action="card-flip" aria-label="Перевернуть"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button>
+    <div class="fc-grade">
+      <button class="btn red${deck.flipped?"":" dis"}" id="g-a" data-action="card-again">↺ Повторить</button>
+      <button class="btn grn" id="g-k" data-action="card-know">✓ Знаю</button>
+    </div>
+  </div>
+  <div class="fc-note">«Знаю» отмечает вопрос изученным · свайпы работают на карточке</div>`;
+  bindCard();
+}
+function flipCard(force){
+  if(!deck)return;
+  const c=$("#fc");if(!c)return;
+  deck.flipped=force!==undefined?force:!deck.flipped;
+  c.classList.toggle("flip",deck.flipped);
+  play("flip");
+}
+function bindCard(){
+  const c=$("#fc");if(!c)return;
+  let sx=0,dx=0,drag=false,moved=false;
+  c.addEventListener("pointerdown",e=>{
+    if(deck.flipped&&e.target.closest(".fc-back-scroll"))return;
+    drag=true;moved=false;sx=e.clientX;dx=0;c.classList.add("drag");
+    try{c.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  c.addEventListener("pointermove",e=>{
+    if(!drag)return;dx=e.clientX-sx;
+    if(Math.abs(dx)>6)moved=true;
+    c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)${deck.flipped?" rotateY(180deg)":""}`;
+    $("#st-k").style.opacity=dx>0?Math.min(dx/90,1):0;
+    $("#st-a").style.opacity=dx<0?Math.min(-dx/90,1):0;
+  });
+  const up=e=>{
+    if(!drag)return;drag=false;c.classList.remove("drag");
+    if(Math.abs(dx)>90){gradeCard(dx>0?"know":"again");}
+    else{c.style.transform="";$("#st-k").style.opacity=0;$("#st-a").style.opacity=0;
+      if(!moved&&!deck.flipped)flipCard(true);}
+  };
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+}
+function gradeCard(kind){
+  if(!deck)return;
+  if(!deck.flipped){const c=$("#fc");c.classList.add("shake");setTimeout(()=>c.classList.remove("shake"),420);
+    flipCard(true);toast("Сначала посмотри ответ 😉");return;}
+  const id=deck.ids[deck.i];
+  if(kind==="know"){deck.known.push(id);setLearned(id,true,true);play("ok");}
+  else{deck.again.push(id);play("bad");}
+  const c=$("#fc");c.classList.add(kind==="know"?"fly-r":"fly-l");
+  setTimeout(()=>{deck.i++;renderCard();},290);
+}
+function finishCards(){
+  const k=deck.known.length,t=deck.total,p=Math.round(k/t*100);
+  S.cardKnown+=k;S.cardAgain+=deck.again.length;save();
+  const againIds=deck.again.slice();
+  play(p>=70?"done":"tap");
+  $("#cards-body").innerHTML=`
+  <div class="card res-hero">
+    <div class="ring-wrap" style="width:132px;height:132px">${ringSVG(p,132)}<div class="rc"><div><b style="font-size:24px">${p}%</b><span>знаю</span></div></div></div>
+    <h2>${p>=90?"Отличная колода!":p>=60?"Хороший прогон":"Есть что повторить"}</h2>
+    <p>Знаю: ${k} · Повторить: ${deck.again.length} из ${t}</p>
+    <div class="res-stats"><span class="rs">Всего «знаю»: <b>${S.cardKnown}</b></span><span class="rs">Изучено: <b>${S.learned.length}/50</b></span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px">
+    ${againIds.length?`<button class="btn pri wide" data-action="cards-again">↺ Повторить непонятые (${againIds.length})</button>`:""}
+    <button class="btn wide" data-action="cards-restart">Пройти колоду ещё раз</button>
+    <button class="btn ghost wide" data-action="tab" data-tab="list">К списку вопросов</button>
+  </div>`;
+  deck._last=deck.ids.slice();deck._again=againIds;
+  animRings($("#cards-body"));
+}
+
+/* ============================ QUIZ ============================ */
+let quiz=null;
+function qzPool(){
+  let arr=MCQ.slice();
+  if(S.qz.labs.length)arr=arr.filter(m=>S.qz.labs.includes(QLAB[m.q]));
+  return arr;
+}
+function renderQuizCfg(){
+  quiz=null;
+  const pool=qzPool();
+  $("#quiz-body").innerHTML=`
+  <div class="card qz-cfg">
+    <p style="font-size:13.5px;color:var(--mut)">По одному проверочному вопросу на каждый из 50 экзаменационных. Ответ — мгновенная проверка с пояснением. Верные ответы отмечаются изученными.</p>
+    <div class="sec-title" style="margin:16px 0 4px">Количество вопросов</div>
+    <div class="seg">${[10,20,50].map(n=>`<button class="seg-btn${S.qz.count===n?" act":""}" data-action="qz-count" data-n="${n}">${n}</button>`).join("")}</div>
+    <div class="sec-title" style="margin:16px 0 8px">Темы (пусто = все)</div>
+    <div class="chips" style="flex-wrap:wrap">${LABS.map(l=>{const on=S.qz.labs.includes(l.n);
+      return `<button class="chip${on?" act":""}" data-action="qz-lab" data-n="${l.n}" style="${on?`background:${l.h}22;border-color:${l.h}77;color:${l.h}`:""}"><span class="cd" style="background:${l.h}"></span>ЛР${l.n}</button>`;}).join("")}</div>
+    <div style="margin-top:18px">
+      ${pool.length?`<button class="btn pri wide" data-action="qz-start">Начать тест · ${Math.min(S.qz.count,pool.length)} вопр.</button>`
+      :`<p style="color:var(--red);font-size:13.5px;text-align:center">Выбери хотя бы одну тему</p>`}
+    </div>
+    ${S.best?`<p style="text-align:center;margin-top:12px;font-size:12.5px;color:var(--mut)">Лучший результат: <b class="mono" style="color:var(--green)">${S.best}%</b> · попыток: ${S.attempts.length}</p>`:""}
+  </div>`;
+}
+function startQuiz(mcqs,count){
+  const items=shuffle(mcqs).slice(0,count).map(m=>{
+    const opts=shuffle(m.o.map((t,i)=>({t,ok:i===m.c})));
+    return {m,opts,picked:-1};
+  });
+  quiz={items,i:0,correct:0,wrong:[],start:Date.now(),timer:null};
+  quiz.timer=setInterval(()=>{const el=$("#qz-time");if(el)el.textContent=fmtTime(Date.now()-quiz.start);},1000);
+  renderQuizQ();play("flip");
+  window.scrollTo({top:0});
+}
+function fmtTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function renderQuizQ(){
+  const it=quiz.items[quiz.i],q=byId(it.m.q),l=labOf(q.lab),n=quiz.items.length;
+  $("#quiz-body").innerHTML=`
+  <div class="qz-top">
+    <span class="qn">${quiz.i+1} / ${n}</span>
+    <span class="tag lab" style="color:${l.h};border-color:${l.h}55;background:${l.h}14">ЛР${l.n}</span>
+    <span class="qt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span id="qz-time">${fmtTime(Date.now()-quiz.start)}</span></span>
+    <button class="qz-exit" data-action="qz-exit" aria-label="Завершить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="qz-bar"><i style="width:${quiz.i/n*100}%"></i></div>
+  <div class="card">
+    <div class="qz-q">${esc(it.m.s)}</div>
+    <div class="qz-opts">${it.opts.map((o,i)=>`<button class="qz-opt" data-action="qz-opt" data-i="${i}"><span class="lt">${"АБВГ"[i]}</span><span>${esc(o.t)}</span></button>`).join("")}</div>
+    <div id="qz-exp"></div><div id="qz-next"></div>
+  </div>`;
+}
+function answerQuiz(idx){
+  const it=quiz.items[quiz.i];if(it.picked>=0)return;
+  it.picked=idx;
+  const ok=it.opts[idx].ok,q=byId(it.m.q);
+  document.querySelectorAll(".qz-opt").forEach((b,i)=>{
+    b.classList.add("lock");
+    if(it.opts[i].ok)b.classList.add("ok");
+    else if(i===idx)b.classList.add("bad");
+    else b.classList.add("dim");
+  });
+  if(ok){quiz.correct++;setLearned(q.id,true,true);play("ok");}
+  else{quiz.wrong.push(it);play("bad");}
+  $("#qz-exp").innerHTML=`<div class="qz-exp"><b style="color:${ok?"var(--green)":"var(--red)"}">${ok?"Верно!":"Неверно."}</b> ${esc(it.m.e)}
+    <br><button class="xl" data-action="open" data-id="${q.id}">Открыть вопрос №${q.id} целиком <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+  const last=quiz.i>=quiz.items.length-1;
+  $("#qz-next").innerHTML=`<button class="btn pri wide qz-next" data-action="qz-next">${last?"Показать результаты":"Дальше"}</button>`;
+}
+function nextQuiz(){
+  if(quiz.i>=quiz.items.length-1)return finishQuiz();
+  quiz.i++;renderQuizQ();play("tap");
+}
+function finishQuiz(){
+  clearInterval(quiz.timer);
+  const n=quiz.items.length,c=quiz.correct,p=Math.round(c/n*100),dur=Date.now()-quiz.start;
+  S.attempts.unshift({d:Date.now(),s:c,n,p,t:dur});
+  if(S.attempts.length>20)S.attempts.length=20;
+  if(p>S.best)S.best=p;
+  save();renderHead();
+  const wrongMcqs=quiz.wrong.map(w=>w.m);
+  const byLab={};quiz.items.forEach(it=>{const lb=QLAB[it.m.q];byLab[lb]=byLab[lb]||{c:0,t:0};byLab[lb].t++;if(it.picked>=0&&it.opts[it.picked].ok)byLab[lb].c++;});
+  const tier=p>=90?"Отлично! Ты готов к экзамену 💪":p>=70?"Хорошо! Ещё немного polish":p>=50?"Неплохо, повтори слабые темы":"Нужно повторить материал — начни с карточек";
+  $("#quiz-body").innerHTML=`
+  <div class="card res-hero" id="res-card">
+    ${p>=80?'<div class="cf" id="cf"></div>':""}
+    <div class="ring-wrap" style="width:132px;height:132px">${ringSVG(p,132)}<div class="rc"><div><b style="font-size:24px">${p}%</b><span>верно</span></div></div></div>
+    <h2>${tier}</h2>
+    <p>${c} из ${n} правильных · время ${fmtTime(dur)}</p>
+    <div class="res-stats"><span class="rs">Рекорд: <b>${S.best}%</b></span><span class="rs">Изучено: <b>${S.learned.length}/50</b></span></div>
+  </div>
+  <div class="sec-title">По темам</div>
+  <div class="card lab-bars">${Object.keys(byLab).sort().map(k=>{const l=labOf(+k),b=byLab[k],pp=Math.round(b.c/b.t*100);
+    return `<div class="lb-row"><div class="lb-top"><span style="color:${l.h}">ЛР${l.n} · ${l.name}</span><span class="lc">${b.c}/${b.t}</span></div>
+    <div class="lb-track"><i style="width:${pp}%;background:linear-gradient(90deg,${l.h},${l.h}99);box-shadow:0 0 8px ${l.h}66"></i></div></div>`;}).join("")}</div>
+  ${quiz.wrong.length?`<div class="sec-title">Ошибки — нажми, чтобы открыть ответ</div>
+  <div class="mist">${quiz.wrong.map(w=>{const qq=byId(w.m.q);
+    return `<div class="mist-i" data-action="open" data-id="${qq.id}"><div class="mq">№${qq.id} · ${esc(w.m.s)}</div>
+    <div class="ma">Твой ответ: <span class="no">${esc(w.opts[w.picked].t)}</span><br>Верно: <span class="yes">${esc(w.m.o[w.m.c])}</span></div></div>`;}).join("")}</div>`:""}
+  <div style="display:flex;flex-direction:column;gap:9px;margin-top:16px">
+    ${wrongMcqs.length?`<button class="btn pri wide" data-action="qz-wrong">⚡ Работа над ошибками (${wrongMcqs.length})</button>`:""}
+    <button class="btn wide" data-action="qz-new">Новый тест</button>
+    <button class="btn ghost wide" data-action="tab" data-tab="cards">Закрепить карточками</button>
+  </div>`;
+  quiz._wrong=wrongMcqs;
+  animRings($("#quiz-body"));
+  play(p>=70?"done":"tap");
+  if(p>=80){const cf=$("#cf");if(cf){const hues=["#38e1ff","#6c7bff","#3ee08a","#ff9a3c","#ff5c9d","#ffc247"];
+    let h="";for(let i=0;i<36;i++){h+=`<i style="left:${Math.random()*100}%;background:${hues[i%6]};animation-delay:${Math.random()*.6}s;transform:rotate(${Math.random()*360}deg)"></i>`;}
+    cf.innerHTML=h;setTimeout(()=>{if(cf)cf.innerHTML="";},2600);}}
+  const keep=quiz;quiz={items:[],i:0,correct:0,wrong:[],_wrong:keep._wrong,timer:null,start:0,done:true};
+}
+
+/* ============================ STATS ============================ */
+function renderStats(){
+  const p=pctLearned();
+  const avg=S.attempts.length?Math.round(S.attempts.reduce((a,b)=>a+b.p,0)/S.attempts.length):0;
+  $("#stats-body").innerHTML=`
+  <div class="card hero" style="flex-direction:column;text-align:center;padding:22px">
+    <div class="ring-wrap" style="width:140px;height:140px">${ringSVG(p,140)}<div class="rc"><div><b style="font-size:26px">${p}%</b><span>готовность</span></div></div></div>
+    <h1 style="font-family:'Unbounded';font-size:16px;margin-top:12px">${S.learned.length} из 50 вопросов изучено</h1>
+    <p style="font-size:13px;color:var(--mut);margin-top:4px">${p>=90?"Осталось совсем чуть-чуть!":p>=50?"Больше половины позади":"Каждая карточка приближает к экзамену"}</p>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-c"><div class="sv" style="color:var(--amber)">${S.fav.length}</div><div class="sl">в избранном ★</div></div>
+    <div class="stat-c"><div class="sv" style="color:var(--cyan)">${S.attempts.length}</div><div class="sl">тестов пройдено</div></div>
+    <div class="stat-c"><div class="sv" style="color:var(--green)">${S.best}%</div><div class="sl">лучший результат</div></div>
+    <div class="stat-c"><div class="sv" style="color:var(--mag)">${avg}%</div><div class="sl">средний результат</div></div>
+    <div class="stat-c"><div class="sv" style="color:var(--green)">${S.cardKnown}</div><div class="sl">карточек «знаю»</div></div>
+    <div class="stat-c"><div class="sv" style="color:var(--red)">${S.cardAgain}</div><div class="sl">карточек «повторить»</div></div>
+  </div>
+  <div class="sec-title">Готовность по лабораторным</div>
+  <div class="card lab-bars">${LABS.map(l=>{
+    const tot=QS.filter(q=>q.lab===l.n).length,dn=QS.filter(q=>q.lab===l.n&&isL(q.id)).length,pp=Math.round(dn/tot*100);
+    return `<div class="lb-row" data-action="stat-lab" data-n="${l.n}" style="cursor:pointer"><div class="lb-top"><span style="color:${l.h}">ЛР${l.n} · ${l.name}</span><span class="lc">${dn}/${tot}</span></div>
+    <div class="lb-track"><i style="width:${pp}%;background:linear-gradient(90deg,${l.h},${l.h}99);box-shadow:0 0 8px ${l.h}66"></i></div></div>`;}).join("")}</div>
+  ${S.attempts.length?`<div class="sec-title">История тестов</div>
+  <div class="hist">${S.attempts.slice(0,6).map(a=>{
+    const d=new Date(a.d),ds=d.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+    const h=a.p>=70?"#3ee08a":a.p>=50?"#ffc247":"#ff6b5c";
+    return `<div class="hist-i"><span class="hd">${ds}</span><span style="color:var(--mut);font-size:12px">${a.s}/${a.n} · ${fmtTime(a.t||0)}</span><span class="hs" style="color:${h};background:${h}18;border:1px solid ${h}44">${a.p}%</span></div>`;}).join("")}</div>`:""}
+  <div class="sec-title">Шпаргалка · порты</div>
+  <div class="ports">${PORTS.map(([n,p])=>`<div class="port"><span>${n}</span><b>${p}</b></div>`).join("")}</div>
+  <div class="sec-title">Данные</div>
+  <div class="card">
+    <p style="font-size:12.5px;color:var(--mut);margin-bottom:12px">Прогресс хранится на этом устройстве. Можно выгрузить резервную копию в JSON.</p>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn" data-action="export" style="flex:1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Экспорт</button>
+      <button class="btn red" data-action="reset" style="flex:1">Сбросить прогресс</button>
+    </div>
+  </div>`;
+  animRings($("#stats-body"));
+}
+function doReset(){
+  const snap=JSON.stringify(S);
+  S.learned=[];S.fav=[];S.attempts=[];S.best=0;S.cardKnown=0;S.cardAgain=0;save();
+  renderHead();renderHero();renderChips();renderList();renderStats();
+  play("bad");
+  toast("Прогресс сброшен",()=>{try{S=JSON.parse(snap);save();renderHead();renderHero();renderChips();renderList();renderStats();toast("Прогресс восстановлен ✓");}catch(e){}});
+}
+function doExport(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="opls50-progress.json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  toast("Файл прогресса сохранён");play("ok");
+}
+
+/* ============================ EVENTS ============================ */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-action]");if(!t)return;
+  const a=t.dataset.action,id=+t.dataset.id;
+  switch(a){
+    case"tab":switchTab(t.dataset.tab);break;
+    case"open":openSheet(id);break;
+    case"fav":e.stopPropagation();toggleFav(id);break;
+    case"learn":e.stopPropagation();setLearned(id,!isL(id));break;
+    case"chip-lab":S.f.lab=+t.dataset.lab;save();renderChips();renderList();play("tap");break;
+    case"chip-status":S.f.status=t.dataset.st;save();renderChips();renderList();play("tap");break;
+    case"clear-search":S.f.q="";$("#search").value="";save();renderList();break;
+    case"clear-filters":S.f={q:"",lab:0,status:"all",sort:S.f.sort};$("#search").value="";save();renderChips();renderList();break;
+    case"sheet-close":closeSheet();break;
+    case"sheet-prev":sheetNav(-1);break;
+    case"sheet-next":sheetNav(1);break;
+    case"sheet-learn":setLearned(sheetId,!isL(sheetId));break;
+    case"sheet-fav":toggleFav(sheetId);break;
+    case"deck-st":S.deck.status=t.dataset.st;save();renderCardsHome();play("tap");break;
+    case"deck-reset":S.deck={status:"all",lab:0};save();renderCardsHome();break;
+    case"cards-start":startCards(deckIds());break;
+    case"card-flip":flipCard();break;
+    case"card-know":gradeCard("know");break;
+    case"card-again":gradeCard("again");break;
+    case"cards-restart":startCards(deck&&deck._last?deck._last:deckIds());break;
+    case"cards-again":startCards(deck&&deck._again?deck._again:[]);break;
+    case"qz-count":S.qz.count=+t.dataset.n;save();renderQuizCfg();play("tap");break;
+    case"qz-lab":{const n=+t.dataset.n,i=S.qz.labs.indexOf(n);if(i>=0)S.qz.labs.splice(i,1);else S.qz.labs.push(n);save();renderQuizCfg();play("tap");break;}
+    case"qz-start":startQuiz(qzPool(),S.qz.count);break;
+    case"qz-opt":answerQuiz(+t.dataset.i);break;
+    case"qz-next":nextQuiz();break;
+    case"qz-exit":showModal("Прервать тест?","Результат этой попытки не сохранится.","Прервать",()=>{if(quiz&&quiz.timer)clearInterval(quiz.timer);quiz=null;renderQuizCfg();toast("Тест прерван");});break;
+    case"qz-wrong":startQuiz(quiz._wrong,quiz._wrong.length);break;
+    case"qz-new":quiz=null;renderQuizCfg();break;
+    case"stat-lab":S.f.lab=+t.dataset.n;S.f.status="all";save();switchTab("list");renderChips();renderList();break;
+    case"sound":S.muted=!S.muted;save();renderSound();if(!S.muted)play("ok");toast(S.muted?"Звук выключен":"Звук включён");break;
+    case"reset":showModal("Сбросить весь прогресс?","Изученные вопросы, избранное и история тестов будут очищены. Можно отменить сразу после сброса.","Сбросить",doReset);break;
+    case"export":doExport();break;
+    case"modal-ok":{const f=modalOk;closeModal();if(f)f();break;}
+    case"modal-cancel":closeModal();break;
+    case"toast-undo":{const f=$("#toast")._undo;$("#toast").classList.remove("show");if(f)f();break;}
+  }
+});
+$("#search").addEventListener("input",e=>{S.f.q=e.target.value;save();renderList();});
+$("#sortsel").addEventListener("change",e=>{S.f.sort=e.target.value;save();renderList();});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if($("#modal").classList.contains("open"))closeModal();else if(sheetId)closeSheet();}
+  if(sheetId&&e.key==="ArrowRight")sheetNav(1);
+  if(sheetId&&e.key==="ArrowLeft")sheetNav(-1);
+});
+
+/* ============================ NETWORK CANVAS ============================ */
+(function(){
+  const cv=$("#net"),ctx=cv.getContext("2d");
+  const HUES=["#38e1ff","#6c7bff","#3ee08a","#ff9a3c","#ff5c9d","#ffc247","#a78bfa"];
+  let W,H,DPR,nodes=[],packets=[],raf=null,lastSpawn=0;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function build(){
+    DPR=Math.min(devicePixelRatio||1,1.5);
+    W=innerWidth;H=innerHeight;
+    cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+"px";cv.style.height=H+"px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    const N=W<640?20:32;nodes=[];
+    for(let i=0;i<N;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:1.4+Math.random()*1.8,
+      h:HUES[i%HUES.length]});
+    packets=[];
+  }
+  function edges(){
+    const E=[],max=W<640?150:190;
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+      if(d<max)E.push([i,j,1-d/max]);
+    }return E;
+  }
+  function draw(ts){
+    ctx.clearRect(0,0,W,H);
+    nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;
+      if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;});
+    const E=edges();
+    E.forEach(([i,j,al])=>{const a=nodes[i],b=nodes[j];
+      ctx.strokeStyle=`rgba(108,140,255,${al*.16})`;ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});
+    if(!reduced&&ts-lastSpawn>420&&packets.length<10&&E.length){
+      lastSpawn=ts;const e=E[Math.floor(Math.random()*E.length)];
+      packets.push({a:e[0],b:e[1],t:0,sp:.006+Math.random()*.01,h:HUES[Math.floor(Math.random()*HUES.length)]});
+    }
+    packets=packets.filter(p=>p.t<=1);
+    packets.forEach(p=>{p.t+=p.sp;const a=nodes[p.a],b=nodes[p.b];
+      const x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;
+      ctx.fillStyle=p.h;ctx.shadowColor=p.h;ctx.shadowBlur=8;
+      ctx.beginPath();ctx.arc(x,y,2,0,7);ctx.fill();ctx.shadowBlur=0;});
+    nodes.forEach(n=>{ctx.fillStyle=n.h;ctx.globalAlpha=.75;
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,7);ctx.fill();ctx.globalAlpha=1;});
+    if(!reduced)raf=requestAnimationFrame(draw);
+  }
+  function start(){if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}
+  build();start();
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(reduced)draw(0);},200);});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=null;}
+    else start();
+  });
+})();
+
+/* ============================ BOOT ============================ */
+$("#search").value=S.f.q||"";
+$("#sortsel").value=S.f.sort;
+renderSound();renderHead();renderChips();renderHero();renderList();
+if(S.tab&&S.tab!=="list"){const t=S.tab;S.tab="list";switchTab(t);}
+</script>
+</body>
+</html>
